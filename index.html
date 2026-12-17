@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f4ef">
+    <meta name="description" content="A simple multiple-choice flashcard app.">
+    <title>Pick &amp; Recall</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Pick and Recall home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>Pick &amp; Recall</span>
+        </a>
+        <button class="text-button" id="manageButton" type="button">My cards <span id="cardCount">0</span></button>
+      </header>
+
+      <section class="view active" id="studyView" aria-label="Practice quiz">
+        <div class="study-meta">
+          <span id="questionCounter">Question 1 of 4</span>
+          <span id="scoreLabel">0 correct</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Study progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="progressBar"></span>
+        </div>
+
+        <article class="question-card" id="questionCard">
+          <p class="question-label">YOUR QUESTION</p>
+          <h2 id="questionText"></h2>
+          <div class="answers" id="answers" role="group" aria-label="Answer choices"></div>
+          <p class="feedback" id="feedback" aria-live="polite"></p>
+        </article>
+
+        <div class="empty-state hidden" id="emptyStudy">
+          <div class="empty-icon" aria-hidden="true">✳</div>
+          <h2>Your next great question starts here.</h2>
+          <p>Add a card with a question and four possible answers, then come back to practice.</p>
+          <button class="primary-button" id="emptyAddButton" type="button">Create a card <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="tip"><span aria-hidden="true">✦</span> Your cards stay on this device.</p>
+      </section>
+
+      <section class="view" id="cardsView" aria-labelledby="cardsTitle" hidden>
+        <div class="view-heading">
+          <p class="eyebrow">Your personal deck</p>
+          <h1 id="cardsTitle">My cards<span class="heading-dot">.</span></h1>
+          <p class="intro-copy">Make a question, add four choices, and choose the right answer.</p>
+        </div>
+        <button class="primary-button add-card-button" id="addCardButton" type="button">Add a card <span aria-hidden="true">+</span></button>
+        <div class="card-list" id="cardList"></div>
+        <p class="list-empty hidden" id="listEmpty">No cards yet. Create your first question to get started.</p>
+        <button class="secondary-button back-button" id="backButton" type="button">Back to practice</button>
+      </section>
+
+      <section class="view" id="editorView" aria-labelledby="editorTitle" hidden>
+        <div class="view-heading">
+          <p class="eyebrow">Build your deck</p>
+          <h1 id="editorTitle">New card<span class="heading-dot">.</span></h1>
+          <p class="intro-copy">Write a question and four answer choices.</p>
+        </div>
+        <form id="cardForm" class="card-form">
+          <label for="questionInput">Question</label>
+          <textarea id="questionInput" name="question" maxlength="240" rows="3" placeholder="What would you like to remember?" required></textarea>
+          <fieldset>
+            <legend>Answer choices <span>Tap the circle beside the right answer.</span></legend>
+            <div class="choice-field">
+              <input type="radio" name="correctAnswer" value="0" aria-label="Choice 1 is correct" required>
+              <label for="choice0">A</label>
+              <input id="choice0" name="choice0" maxlength="120" placeholder="First answer" required>
+            </div>
+            <div class="choice-field">
+              <input type="radio" name="correctAnswer" value="1" aria-label="Choice 2 is correct">
+              <label for="choice1">B</label>
+              <input id="choice1" name="choice1" maxlength="120" placeholder="Second answer" required>
+            </div>
+            <div class="choice-field">
+              <input type="radio" name="correctAnswer" value="2" aria-label="Choice 3 is correct">
+              <label for="choice2">C</label>
+              <input id="choice2" name="choice2" maxlength="120" placeholder="Third answer" required>
+            </div>
+            <div class="choice-field">
+              <input type="radio" name="correctAnswer" value="3" aria-label="Choice 4 is correct">
+              <label for="choice3">D</label>
+              <input id="choice3" name="choice3" maxlength="120" placeholder="Fourth answer" required>
+            </div>
+          </fieldset>
+          <p class="form-error" id="formError" aria-live="polite"></p>
+          <div class="form-actions">
+            <button class="secondary-button" id="cancelButton" type="button">Cancel</button>
+            <button class="primary-button" type="submit">Save card <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="footer">Small steps. Strong memory.</footer>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
