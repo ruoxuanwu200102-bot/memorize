@@ -769,26 +769,42 @@ function loadCollections() {
     if (stored !== null) {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed) && parsed.length > 0 && parsed.every(isValidCollection)) {
-        return parsed;
+        const merged = includeBundledCollections(parsed);
+        if (merged.length !== parsed.length) {
+          try {
+            localStorage.setItem(COLLECTIONS_STORAGE_KEY, JSON.stringify(merged));
+          } catch (error) {
+            console.error("Could not save bundled collections.", error);
+          }
+        }
+        return merged;
       }
       throw new Error("Saved collections have an invalid format.");
     }
 
-    const initialCollections = [{
+    const initialCollections = includeBundledCollections([{
       id: "collection-default",
       name: "My collection",
       cards: loadCards()
-    }];
+    }]);
     localStorage.setItem(COLLECTIONS_STORAGE_KEY, JSON.stringify(initialCollections));
     return initialCollections;
   } catch (error) {
     console.error("Could not load saved collections.", error);
-    return [{
+    return includeBundledCollections([{
       id: "collection-default",
       name: "My collection",
       cards: loadCards()
-    }];
+    }]);
   }
+}
+
+function includeBundledCollections(existingCollections) {
+  const existingIds = new Set(existingCollections.map((collection) => collection.id));
+  return [
+    ...existingCollections,
+    ...bundledCollections.filter((collection) => !existingIds.has(collection.id))
+  ];
 }
 
 function isValidCollection(collection) {
