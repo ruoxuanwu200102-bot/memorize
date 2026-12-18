@@ -1,4 +1,7 @@
 const STORAGE_KEY = "pick-and-recall-cards-v1";
+const COLLECTIONS_STORAGE_KEY = "pick-and-recall-collections-v1";
+const PERFORMANCE_STORAGE_KEY = "pick-and-recall-performance-v1";
+const QUESTION_ATTEMPTS_STORAGE_KEY = "pick-and-recall-question-attempts-v1";
 const DECK_VERSION_KEY = "pick-and-recall-deck-version";
 const FEEDBACK_DURATION_MS = 1000;
 
@@ -724,9 +727,11 @@ const starterCards = [
 const additionalStarterCards = starterCards.filter((card) => card.id.startsWith("starter-mcq-"));
 
 const studyView = document.querySelector("#studyView");
+const collectionsView = document.querySelector("#collectionsView");
 const cardsView = document.querySelector("#cardsView");
 const editorView = document.querySelector("#editorView");
 const questionText = document.querySelector("#questionText");
+const questionMark = document.querySelector("#questionMark");
 const answers = document.querySelector("#answers");
 const feedback = document.querySelector("#feedback");
 const questionCounter = document.querySelector("#questionCounter");
@@ -734,15 +739,210 @@ const scoreLabel = document.querySelector("#scoreLabel");
 const progressTrack = document.querySelector(".progress-track");
 const progressBar = document.querySelector("#progressBar");
 const cardList = document.querySelector("#cardList");
-const cardCount = document.querySelector("#cardCount");
+const collectionList = document.querySelector("#collectionList");
+const collectionCount = document.querySelector("#collectionCount");
+const collectionForm = document.querySelector("#collectionForm");
+const collectionNameInput = document.querySelector("#collectionNameInput");
+const collectionError = document.querySelector("#collectionError");
 const cardForm = document.querySelector("#cardForm");
 const formError = document.querySelector("#formError");
 
-let cards = loadCards();
+let collections = loadCollections();
+let performanceEntries = loadPerformance();
+let questionAttempts = loadQuestionAttempts();
+let activeCollection = collections[0];
+let cards = activeCollection.cards;
+let studyCards = cards;
 let questionIndex = 0;
 let correctCount = 0;
+let scoreMarks = 0;
+let maxScoreMarks = 0;
+let currentQuestionMark = 1;
+let questionShownAt = 0;
+let highMarkOnly = false;
 let answered = false;
 let advanceTimeout = null;
+
+function loadCollections() {
+  try {
+    const stored = localStorage.getItem(COLLECTIONS_STORAGE_KEY);
+    if (stored !== null) {
+      const parsed = JSON.parse(stored);
+      if (Array.isArray(parsed) && parsed.length > 0 && parsed.every(isValidCollection)) {
+        return parsed;
+      }
+      throw new Error("Saved collections have an invalid format.");
+    }
+
+    const initialCollections = [{
+      id: "collection-default",
+      name: "My collection",
+      cards: loadCards()
+    }];
+    localStorage.setItem(COLLECTIONS_STORAGE_KEY, JSON.stringify(initialCollections));
+    return initialCollections;
+  } catch (error) {
+    console.error("Could not load saved collections.", error);
+    return [{
+      id: "collection-default",
+      name: "My collection",
+      cards: loadCards()
+    }];
+  }
+}
+
+function isValidCollection(collection) {
+  return collection &&
+    typeof collection.id === "string" &&
+    typeof collection.name === "string" &&
+    collection.name.trim().length > 0 &&
+    Array.isArray(collection.cards) &&
+    collection.cards.every(isValidCard);
+}
+
+function loadPerformance() {
+  try {
+    const stored = localStorage.getItem(PERFORMANCE_STORAGE_KEY);
+    if (stored === null) return [];
+
+    const parsed = JSON.parse(stored);
+    if (Array.isArray(parsed) && parsed.every(isValidPerformanceEntry)) {
+      return parsed;
+    }
+    throw new Error("Saved performance history has an invalid format.");
+  } catch (error) {
+    console.error("Could not load performance history.", error);
+    return [];
+  }
+}
+
+function isValidPerformanceEntry(entry) {
+  return entry &&
+    typeof entry.collectionId === "string" &&
+    typeof entry.date === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(entry.date) &&
+    (entry.completedAt === undefined ||
+      (typeof entry.completedAt === "string" && !Number.isNaN(Date.parse(entry.completedAt)))) &&
+    Number.isInteger(entry.correct) &&
+    entry.correct >= 0 &&
+    Number.isInteger(entry.total) &&
+    entry.total > 0 &&
+    entry.correct <= entry.total &&
+    ((entry.marksEarned === undefined && entry.maxMarks === undefined) ||
+      (Number.isFinite(entry.marksEarned) &&
+        entry.marksEarned >= 0 &&
+        Number.isFinite(entry.maxMarks) &&
+        entry.maxMarks >= entry.marksEarned));
+}
+
+function loadQuestionAttempts() {
+  try {
+    const stored = localStorage.getItem(QUESTION_ATTEMPTS_STORAGE_KEY);
+    if (stored === null) return [];
+
+    const parsed = JSON.parse(stored);
+    if (Array.isArray(parsed) && parsed.every(isValidQuestionAttempt)) {
+      return parsed;
+    }
+    throw new Error("Saved question attempts have an invalid format.");
+  } catch (error) {
+    console.error("Could not load question attempts.", error);
+    return [];
+  }
+}
+
+function isValidQuestionAttempt(attempt) {
+  return attempt &&
+    typeof attempt.collectionId === "string" &&
+    typeof attempt.cardId === "string" &&
+    typeof attempt.answeredAt === "string" &&
+    !Number.isNaN(Date.parse(attempt.answeredAt)) &&
+    typeof attempt.correct === "boolean" &&
+    Number.isInteger(attempt.durationMs) &&
+    attempt.durationMs >= 0;
+}
+
+function savePerformance() {
+  try {
+    localStorage.setItem(PERFORMANCE_STORAGE_KEY, JSON.stringify(performanceEntries));
+    return true;
+  } catch (error) {
+    console.error("Could not save performance history.", error);
+    return false;
+  }
+}
+
+function saveQuestionAttempts() {
+  try {
+    localStorage.setItem(QUESTION_ATTEMPTS_STORAGE_KEY, JSON.stringify(questionAttempts));
+    return true;
+  } catch (error) {
+    console.error("Could not save question attempts.", error);
+    return false;
+  }
+}
+
+function localDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function formatMarks(marks) {
+  return String(Number(marks.toFixed(1)));
+}
+
+function getQuestionAttempts(collectionId, cardId) {
+  return questionAttempts
+    .filter((attempt) => attempt.collectionId === collectionId && attempt.cardId === cardId)
+    .sort((left, right) => Date.parse(left.answeredAt) - Date.parse(right.answeredAt))
+    .slice(-5);
+}
+
+function isHighMarkQuestion(card, collectionId = activeCollection.id) {
+  const recentAttempts = getQuestionAttempts(collectionId, card.id);
+  return recentAttempts.length < 5 ||
+    !recentAttempts.every((attempt) => attempt.correct && attempt.durationMs < 5000);
+}
+
+function getQuestionMark(card, collectionId = activeCollection.id) {
+  return isHighMarkQuestion(card, collectionId) ? 1 : 0.5;
+}
+
+function recordQuestionAttempt(card, correct, durationMs) {
+  const attempt = {
+    collectionId: activeCollection.id,
+    cardId: card.id,
+    answeredAt: new Date().toISOString(),
+    correct,
+    durationMs
+  };
+  const previousAttempts = questionAttempts;
+  const recentAttempts = getQuestionAttempts(activeCollection.id, card.id);
+  questionAttempts = questionAttempts
+    .filter((item) => item.collectionId !== activeCollection.id || item.cardId !== card.id)
+    .concat([...recentAttempts, attempt].slice(-5));
+  if (saveQuestionAttempts()) return true;
+  questionAttempts = previousAttempts;
+  return false;
+}
+
+function recordPerformance(correct, total, marksEarned, maxMarks) {
+  const completedAt = new Date();
+  performanceEntries.push({
+    collectionId: activeCollection.id,
+    date: localDateKey(completedAt),
+    completedAt: completedAt.toISOString(),
+    correct,
+    total,
+    marksEarned,
+    maxMarks
+  });
+  if (savePerformance()) return true;
+  performanceEntries.pop();
+  return false;
+}
 
 function loadCards() {
   try {
@@ -794,11 +994,16 @@ function isValidCard(card) {
 }
 
 function saveCards() {
+  activeCollection.cards = cards;
+  return saveCollections();
+}
+
+function saveCollections() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cards));
+    localStorage.setItem(COLLECTIONS_STORAGE_KEY, JSON.stringify(collections));
     return true;
   } catch (error) {
-    console.error("Could not save flashcards.", error);
+    console.error("Could not save collections.", error);
     return false;
   }
 }
@@ -808,7 +1013,7 @@ function showView(view) {
     clearTimeout(advanceTimeout);
     advanceTimeout = null;
   }
-  [studyView, cardsView, editorView].forEach((section) => {
+  [collectionsView, studyView, cardsView, editorView].forEach((section) => {
     const isActive = section === view;
     section.hidden = !isActive;
     section.classList.toggle("active", isActive);
@@ -816,21 +1021,168 @@ function showView(view) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function renderCollections() {
+  collectionCount.textContent = String(collections.length);
+  collectionList.replaceChildren();
+
+  collections.forEach((collection) => {
+    const item = document.createElement("article");
+    item.className = "collection-item";
+    const details = document.createElement("div");
+    const title = document.createElement("h2");
+    const count = document.createElement("p");
+    title.textContent = collection.name;
+    count.textContent = `${collection.cards.length} ${collection.cards.length === 1 ? "card" : "cards"}`;
+    details.append(title, count);
+    const main = document.createElement("div");
+    main.className = "collection-main";
+    main.append(details, renderPerformance(collection));
+
+    const actions = document.createElement("div");
+    actions.className = "collection-actions";
+    const studyButton = document.createElement("button");
+    studyButton.className = "primary-button";
+    studyButton.type = "button";
+    studyButton.textContent = "Practice";
+    studyButton.addEventListener("click", () => openCollection(collection, studyView, false));
+    const highMarkCount = collection.cards.filter((card) =>
+      isHighMarkQuestion(card, collection.id)
+    ).length;
+    const highMarkButton = document.createElement("button");
+    highMarkButton.className = "secondary-button";
+    highMarkButton.type = "button";
+    highMarkButton.textContent = `High marks (${highMarkCount})`;
+    highMarkButton.disabled = highMarkCount === 0;
+    highMarkButton.setAttribute("aria-label", `Practice ${highMarkCount} high-mark questions in ${collection.name}`);
+    highMarkButton.addEventListener("click", () => openCollection(collection, studyView, true));
+    const manageButton = document.createElement("button");
+    manageButton.className = "secondary-button";
+    manageButton.type = "button";
+    manageButton.textContent = "Manage";
+    manageButton.addEventListener("click", () => openCollection(collection, cardsView));
+    actions.append(studyButton, highMarkButton, manageButton);
+    item.append(main, actions);
+    collectionList.append(item);
+  });
+}
+
+function renderPerformance(collection) {
+  const section = document.createElement("section");
+  section.className = "performance-summary";
+  const entries = performanceEntries.filter((entry) => entry.collectionId === collection.id);
+  const totals = entries.reduce((summary, entry) => ({
+    correct: summary.correct + entry.correct,
+    total: summary.total + entry.total
+  }), { correct: 0, total: 0 });
+  const overall = document.createElement("p");
+  overall.className = "performance-overall";
+  overall.textContent = totals.total
+    ? `Lifetime success: ${Math.round((totals.correct / totals.total) * 100)}% (${totals.correct}/${totals.total} correct)`
+    : "No completed tries yet.";
+  const historyTitle = document.createElement("p");
+  historyTitle.className = "history-heading";
+  historyTitle.textContent = "Recent tries · last 7 days";
+
+  const earliestDate = new Date();
+  earliestDate.setHours(0, 0, 0, 0);
+  earliestDate.setDate(earliestDate.getDate() - 6);
+  const cutoff = localDateKey(earliestDate);
+  const recentEntries = entries
+    .filter((entry) => entry.date >= cutoff)
+    .sort((left, right) => {
+      const leftTime = left.completedAt ? Date.parse(left.completedAt) : Date.parse(`${left.date}T23:59:59`);
+      const rightTime = right.completedAt ? Date.parse(right.completedAt) : Date.parse(`${right.date}T23:59:59`);
+      return rightTime - leftTime;
+    });
+
+  const history = document.createElement("ol");
+  history.className = "history-list";
+  history.setAttribute("aria-label", `Recent practice tries for ${collection.name}`);
+  recentEntries.forEach((entry) => {
+    const item = document.createElement("li");
+    item.className = "history-entry";
+    const date = document.createElement("span");
+    date.className = "history-entry-time";
+    if (entry.completedAt) {
+      date.textContent = new Intl.DateTimeFormat(undefined, {
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+      }).format(new Date(entry.completedAt));
+    } else {
+      const day = new Date(`${entry.date}T12:00:00`);
+      date.textContent = `Daily total · ${new Intl.DateTimeFormat(undefined, {
+        month: "short",
+        day: "numeric"
+      }).format(day)}`;
+    }
+
+    const result = document.createElement("span");
+    result.className = "history-entry-result";
+    const markSummary = Number.isFinite(entry.marksEarned)
+      ? ` · ${formatMarks(entry.marksEarned)}/${formatMarks(entry.maxMarks)} marks`
+      : "";
+    result.textContent = `${Math.round((entry.correct / entry.total) * 100)}% · ${entry.correct}/${entry.total} correct${markSummary}`;
+    item.append(date, result);
+    history.append(item);
+  });
+  if (recentEntries.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "history-empty";
+    empty.textContent = "No completed tries in the last 7 days.";
+    section.append(overall, historyTitle, empty);
+  } else {
+    section.append(overall, historyTitle, history);
+  }
+  return section;
+}
+
+function openCollection(collection, view, onlyHighMark) {
+  activeCollection = collection;
+  cards = activeCollection.cards;
+  highMarkOnly = view === studyView && onlyHighMark;
+  studyCards = highMarkOnly
+    ? cards.filter((card) => isHighMarkQuestion(card, activeCollection.id))
+    : cards;
+  questionIndex = 0;
+  correctCount = 0;
+  scoreMarks = 0;
+  maxScoreMarks = studyCards.reduce((sum, card) => sum + getQuestionMark(card), 0);
+  if (view === cardsView) {
+    renderCardList();
+  } else {
+    renderStudy();
+  }
+  showView(view);
+}
+
 function renderStudy() {
   if (advanceTimeout !== null) {
     clearTimeout(advanceTimeout);
     advanceTimeout = null;
   }
-  const isEmpty = cards.length === 0;
+  const isEmpty = studyCards.length === 0;
+  const noHighMarkCards = isEmpty && highMarkOnly && cards.length > 0;
   document.querySelector("#questionCard").classList.toggle("hidden", isEmpty);
   document.querySelector("#emptyStudy").classList.toggle("hidden", !isEmpty);
   progressTrack.classList.toggle("hidden", isEmpty);
   document.querySelector(".study-meta").classList.toggle("hidden", isEmpty);
+  document.querySelector("#emptyStudyTitle").textContent = noHighMarkCards
+    ? "No high-mark questions right now."
+    : "Your next great question starts here.";
+  document.querySelector("#emptyStudyCopy").textContent = noHighMarkCards
+    ? "Questions move out of this section after five quick, correct answers."
+    : "Add a card with a question and four possible answers, then come back to practice.";
+  document.querySelector("#emptyAddButton").classList.toggle("hidden", noHighMarkCards);
   if (isEmpty) return;
 
-  questionIndex %= cards.length;
-  const card = cards[questionIndex];
+  questionIndex %= studyCards.length;
+  const card = studyCards[questionIndex];
+  currentQuestionMark = getQuestionMark(card);
+  questionShownAt = Date.now();
   questionText.textContent = card.question;
+  questionMark.textContent = `${formatMarks(currentQuestionMark)} ${currentQuestionMark === 1 ? "mark" : "marks"}`;
   answers.replaceChildren();
   feedback.textContent = "";
   feedback.classList.remove("is-wrong");
@@ -842,49 +1194,70 @@ function renderStudy() {
     button.type = "button";
     button.innerHTML = `<span class="answer-key">${String.fromCharCode(65 + index)}</span><span class="answer-text"></span>`;
     button.querySelector(".answer-text").textContent = choice;
-    button.addEventListener("click", () => selectAnswer(button, index, card.answer));
+    button.addEventListener("click", () => selectAnswer(button, index, card));
     answers.append(button);
   });
 
-  questionCounter.textContent = `Question ${questionIndex + 1} of ${cards.length}`;
-  scoreLabel.textContent = `${correctCount} correct`;
-  const progress = Math.round((questionIndex / cards.length) * 100);
+  questionCounter.textContent = `Question ${questionIndex + 1} of ${studyCards.length}`;
+  scoreLabel.textContent = `${correctCount} correct · ${formatMarks(scoreMarks)}/${formatMarks(maxScoreMarks)} marks`;
+  const progress = Math.round((questionIndex / studyCards.length) * 100);
   progressBar.style.width = `${progress}%`;
   progressTrack.setAttribute("aria-valuenow", String(progress));
 }
 
-function selectAnswer(selectedButton, selectedIndex, correctIndex) {
+function selectAnswer(selectedButton, selectedIndex, card) {
   if (answered) return;
   answered = true;
   const buttons = [...answers.querySelectorAll(".answer-button")];
   buttons.forEach((button) => { button.disabled = true; });
-  buttons[correctIndex].classList.add("correct");
+  buttons[card.answer].classList.add("correct");
 
-  if (selectedIndex === correctIndex) {
+  const isCorrect = selectedIndex === card.answer;
+  const responseTime = Math.max(0, Date.now() - questionShownAt);
+  const errors = [];
+  if (!recordQuestionAttempt(card, isCorrect, responseTime)) {
+    errors.push("Question history could not be saved.");
+  }
+  if (isCorrect) {
     correctCount += 1;
+    scoreMarks += currentQuestionMark;
     feedback.textContent = "That's right. Nice work!";
   } else {
     selectedButton.classList.add("incorrect");
-    feedback.textContent = `Not quite. The answer is ${String.fromCharCode(65 + correctIndex)}.`;
+    feedback.textContent = `Not quite. The answer is ${String.fromCharCode(65 + card.answer)}.`;
     feedback.classList.add("is-wrong");
   }
-  scoreLabel.textContent = `${correctCount} correct`;
-  const progress = Math.round(((questionIndex + 1) / cards.length) * 100);
+  if (questionIndex === studyCards.length - 1 &&
+      !recordPerformance(correctCount, studyCards.length, scoreMarks, maxScoreMarks)) {
+    errors.push("Performance history could not be saved.");
+  }
+  if (errors.length > 0) feedback.textContent += ` ${errors.join(" ")}`;
+  scoreLabel.textContent = `${correctCount} correct · ${formatMarks(scoreMarks)}/${formatMarks(maxScoreMarks)} marks`;
+  const progress = Math.round(((questionIndex + 1) / studyCards.length) * 100);
   progressBar.style.width = `${progress}%`;
   progressTrack.setAttribute("aria-valuenow", String(progress));
   advanceTimeout = window.setTimeout(() => {
     advanceTimeout = null;
     questionIndex += 1;
-    if (questionIndex >= cards.length) {
+    if (questionIndex >= studyCards.length) {
+      if (highMarkOnly) {
+        studyCards = cards.filter((question) => isHighMarkQuestion(question));
+      }
       questionIndex = 0;
       correctCount = 0;
+      scoreMarks = 0;
+      maxScoreMarks = studyCards.reduce((sum, question) => sum + getQuestionMark(question), 0);
     }
     renderStudy();
   }, FEEDBACK_DURATION_MS);
 }
 
 function renderCardList() {
-  cardCount.textContent = String(cards.length);
+  const title = document.querySelector("#cardsTitle");
+  const titleDot = document.createElement("span");
+  titleDot.className = "heading-dot";
+  titleDot.textContent = ".";
+  title.replaceChildren(document.createTextNode(activeCollection.name), titleDot);
   cardList.replaceChildren();
   document.querySelector("#listEmpty").classList.toggle("hidden", cards.length > 0);
 
@@ -894,9 +1267,12 @@ function renderCardList() {
     const content = document.createElement("div");
     const question = document.createElement("p");
     const detail = document.createElement("small");
+    const markDetail = document.createElement("small");
     question.textContent = card.question;
     detail.textContent = `Correct answer: ${card.choices[card.answer]}`;
-    content.append(question, detail);
+    const mark = getQuestionMark(card);
+    markDetail.textContent = `${mark === 1 ? "High" : "Lower"} mark: ${formatMarks(mark)}`;
+    content.append(question, detail, markDetail);
 
     const removeButton = document.createElement("button");
     removeButton.className = "delete-button";
@@ -918,6 +1294,7 @@ function deleteCard(index) {
   if (questionIndex >= cards.length) questionIndex = 0;
   renderCardList();
   renderStudy();
+  renderCollections();
 }
 
 function openEditor() {
@@ -928,15 +1305,53 @@ function openEditor() {
   document.querySelector("#questionInput").focus();
 }
 
-document.querySelector("#manageButton").addEventListener("click", () => {
-  renderCardList();
-  showView(cardsView);
+document.querySelector("#menuButton").addEventListener("click", () => {
+  renderCollections();
+  showView(collectionsView);
+});
+document.querySelector("#newCollectionButton").addEventListener("click", () => {
+  collectionForm.classList.remove("hidden");
+  collectionError.textContent = "";
+  collectionNameInput.focus();
+});
+document.querySelector("#cancelCollectionButton").addEventListener("click", () => {
+  collectionForm.reset();
+  collectionForm.classList.add("hidden");
+  collectionError.textContent = "";
+});
+collectionForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = collectionNameInput.value.trim();
+  if (!name) {
+    collectionError.textContent = "Enter a name for this collection.";
+    return;
+  }
+  if (collections.some((collection) => collection.name.toLowerCase() === name.toLowerCase())) {
+    collectionError.textContent = "A collection with that name already exists.";
+    return;
+  }
+
+  const collection = {
+    id: globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
+    name,
+    cards: []
+  };
+  collections.push(collection);
+  if (!saveCollections()) {
+    collections.pop();
+    collectionError.textContent = "This device could not save the collection. Check your available storage and try again.";
+    return;
+  }
+
+  collectionForm.reset();
+  collectionForm.classList.add("hidden");
+  renderCollections();
 });
 document.querySelector("#addCardButton").addEventListener("click", openEditor);
 document.querySelector("#emptyAddButton").addEventListener("click", openEditor);
 document.querySelector("#backButton").addEventListener("click", () => {
-  showView(studyView);
-  renderStudy();
+  renderCollections();
+  showView(collectionsView);
 });
 document.querySelector("#cancelButton").addEventListener("click", () => {
   showView(cardsView);
@@ -966,8 +1381,11 @@ cardForm.addEventListener("submit", (event) => {
   questionIndex = 0;
   correctCount = 0;
   renderCardList();
+  renderCollections();
   showView(cardsView);
 });
+
+renderCollections();
 
 renderCardList();
 renderStudy();

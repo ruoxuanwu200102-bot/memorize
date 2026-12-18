@@ -18,20 +18,39 @@
           <span class="brand-mark" aria-hidden="true">✳</span>
           <span>Pick &amp; Recall</span>
         </a>
-        <button class="text-button" id="manageButton" type="button">My cards <span id="cardCount">0</span></button>
+        <button class="text-button" id="menuButton" type="button">Collections <span id="collectionCount">0</span></button>
       </header>
 
-      <section class="view active" id="studyView" aria-label="Practice quiz">
+      <section class="view active" id="collectionsView" aria-labelledby="collectionsTitle">
+        <div class="view-heading">
+          <p class="eyebrow">Pick &amp; Recall</p>
+          <h1 id="collectionsTitle">Your collections<span class="heading-dot">.</span></h1>
+          <p class="intro-copy">Keep topics separate, then choose a collection to practice or manage.</p>
+        </div>
+        <button class="primary-button add-card-button" id="newCollectionButton" type="button">New collection <span aria-hidden="true">+</span></button>
+        <form class="collection-form hidden" id="collectionForm">
+          <label for="collectionNameInput">Collection name</label>
+          <input id="collectionNameInput" name="name" maxlength="48" placeholder="e.g. Biology" required>
+          <p class="form-error" id="collectionError" aria-live="polite"></p>
+          <div class="form-actions">
+            <button class="secondary-button" id="cancelCollectionButton" type="button">Cancel</button>
+            <button class="primary-button" type="submit">Create collection <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        <div class="collection-list" id="collectionList"></div>
+      </section>
+
+      <section class="view" id="studyView" aria-label="Practice quiz" hidden>
         <div class="study-meta">
           <span id="questionCounter">Question 1 of 4</span>
-          <span id="scoreLabel">0 correct</span>
+          <span id="scoreLabel">0 correct · 0/0 marks</span>
         </div>
         <div class="progress-track" role="progressbar" aria-label="Study progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <span id="progressBar"></span>
         </div>
 
         <article class="question-card" id="questionCard">
-          <p class="question-label">YOUR QUESTION</p>
+          <p class="question-label">YOUR QUESTION <span id="questionMark">1 mark</span></p>
           <h2 id="questionText"></h2>
           <div class="answers" id="answers" role="group" aria-label="Answer choices"></div>
           <p class="feedback" id="feedback" aria-live="polite"></p>
@@ -39,8 +58,8 @@
 
         <div class="empty-state hidden" id="emptyStudy">
           <div class="empty-icon" aria-hidden="true">✳</div>
-          <h2>Your next great question starts here.</h2>
-          <p>Add a card with a question and four possible answers, then come back to practice.</p>
+          <h2 id="emptyStudyTitle">Your next great question starts here.</h2>
+          <p id="emptyStudyCopy">Add a card with a question and four possible answers, then come back to practice.</p>
           <button class="primary-button" id="emptyAddButton" type="button">Create a card <span aria-hidden="true">→</span></button>
         </div>
         <p class="tip"><span aria-hidden="true">✦</span> Your cards stay on this device.</p>
@@ -48,14 +67,14 @@
 
       <section class="view" id="cardsView" aria-labelledby="cardsTitle" hidden>
         <div class="view-heading">
-          <p class="eyebrow">Your personal deck</p>
+          <p class="eyebrow">Your collection</p>
           <h1 id="cardsTitle">My cards<span class="heading-dot">.</span></h1>
           <p class="intro-copy">Make a question, add four choices, and choose the right answer.</p>
         </div>
         <button class="primary-button add-card-button" id="addCardButton" type="button">Add a card <span aria-hidden="true">+</span></button>
         <div class="card-list" id="cardList"></div>
         <p class="list-empty hidden" id="listEmpty">No cards yet. Create your first question to get started.</p>
-        <button class="secondary-button back-button" id="backButton" type="button">Back to practice</button>
+        <button class="secondary-button back-button" id="backButton" type="button">Back to collections</button>
       </section>
 
       <section class="view" id="editorView" aria-labelledby="editorTitle" hidden>

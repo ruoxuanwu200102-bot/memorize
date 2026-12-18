@@ -145,7 +145,23 @@ h1 {
   box-shadow: 0 14px 40px rgba(37, 57, 46, .06);
 }
 
-.question-label { margin-bottom: 13px; font-size: 9px; }
+.question-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+  font-size: 9px;
+}
+#questionMark {
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: none;
+}
 .question-card h2 {
   max-width: 600px;
   margin-bottom: 24px;
@@ -239,6 +255,45 @@ h1 {
 .view-heading h1 { font-size: clamp(42px, 8vw, 58px); }
 .heading-dot { color: var(--coral); }
 .add-card-button { margin-bottom: 18px; }
+.collection-list { display: grid; gap: 10px; }
+.collection-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+.collection-main { flex: 1; min-width: 0; }
+.collection-item h2 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
+.collection-item p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+.collection-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 330px; }
+.collection-actions .primary-button, .collection-actions .secondary-button { min-height: 38px; padding: 0 13px; }
+.collection-actions button:disabled { cursor: not-allowed; opacity: .5; }
+.performance-summary { max-width: 430px; margin-top: 12px; }
+.performance-summary .performance-overall { margin: 0; color: var(--green); font-size: 11px; font-weight: 700; }
+.performance-summary .history-heading { margin: 10px 0 5px; color: var(--muted); font-size: 9px; font-weight: 600; }
+.history-list { display: grid; max-height: 150px; gap: 5px; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
+.history-entry { display: flex; justify-content: space-between; gap: 10px; font-size: 9px; line-height: 1.4; }
+.history-entry-time { color: var(--muted); }
+.history-entry-result { flex: 0 0 auto; color: var(--green); font-weight: 700; }
+.performance-summary .history-empty { margin: 0; color: var(--muted); font-size: 9px; }
+.collection-form { display: grid; gap: 10px; margin-bottom: 18px; }
+.collection-form label { color: var(--ink); font-size: 12px; font-weight: 700; }
+.collection-form input {
+  width: 100%;
+  min-height: 43px;
+  padding: 0 11px;
+  border: 1px solid #dfdfd7;
+  border-radius: 9px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.collection-form input::placeholder { color: #a0a69e; }
 .card-list { display: grid; gap: 10px; }
 .saved-card {
   display: flex;
@@ -314,6 +369,10 @@ h1 {
   .topbar { margin-bottom: 20px; }
   .question-card { padding: 21px 16px; }
   .answer-button { min-height: 47px; }
+  .collection-item { align-items: flex-start; flex-direction: column; }
+  .collection-main { width: 100%; }
+  .collection-actions { display: grid; width: 100%; max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .collection-actions button { min-width: 0; padding: 0 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
