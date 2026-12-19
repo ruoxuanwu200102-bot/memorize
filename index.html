@@ -25,7 +25,7 @@
         <div class="view-heading">
           <p class="eyebrow">Pick &amp; Recall</p>
           <h1 id="collectionsTitle">Your collections<span class="heading-dot">.</span></h1>
-          <p class="intro-copy">Keep topics separate, then choose a collection to practice or manage.</p>
+          <p class="intro-copy">Starter questions are separate from My collection, which is ready for your own cards.</p>
         </div>
         <button class="primary-button add-card-button" id="newCollectionButton" type="button">New collection <span aria-hidden="true">+</span></button>
         <form class="collection-form hidden" id="collectionForm">
@@ -54,6 +54,8 @@
           <h2 id="questionText"></h2>
           <div class="answers" id="answers" role="group" aria-label="Answer choices"></div>
           <p class="feedback" id="feedback" aria-live="polite"></p>
+          <p class="explanation hidden" id="explanation" aria-live="polite"></p>
+          <button class="primary-button next-button hidden" id="nextButton" type="button">Next <span aria-hidden="true">→</span></button>
         </article>
 
         <div class="empty-state hidden" id="emptyStudy">
@@ -81,11 +83,13 @@
         <div class="view-heading">
           <p class="eyebrow">Build your deck</p>
           <h1 id="editorTitle">New card<span class="heading-dot">.</span></h1>
-          <p class="intro-copy">Write a question and four answer choices.</p>
+          <p class="intro-copy">Write a question, four answer choices, and an optional explanation.</p>
         </div>
         <form id="cardForm" class="card-form">
           <label for="questionInput">Question</label>
           <textarea id="questionInput" name="question" maxlength="240" rows="3" placeholder="What would you like to remember?" required></textarea>
+          <label for="explanationInput">Explanation <span class="optional-label">(optional)</span></label>
+          <textarea id="explanationInput" name="explanation" maxlength="1000" rows="3" placeholder="Explain why the correct answer is right."></textarea>
           <fieldset>
             <legend>Answer choices <span>Tap the circle beside the right answer.</span></legend>
             <div class="choice-field">

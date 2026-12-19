@@ -222,6 +222,13 @@ h1 {
   font-weight: 600;
 }
 .feedback.is-wrong { color: #a94734; }
+.explanation {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.next-button { margin-top: 16px; }
 
 .primary-button, .secondary-button {
   display: inline-flex;
@@ -269,6 +276,7 @@ h1 {
 .collection-main { flex: 1; min-width: 0; }
 .collection-item h2 { margin: 0; font-size: 15px; letter-spacing: -.02em; }
 .collection-item p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+.collection-item .collection-note { margin-top: 3px; color: #929a91; font-size: 10px; }
 .collection-actions { display: flex; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 330px; }
 .collection-actions .primary-button, .collection-actions .secondary-button { min-height: 38px; padding: 0 13px; }
 .collection-actions button:disabled { cursor: not-allowed; opacity: .5; }
@@ -325,6 +333,7 @@ h1 {
   font-size: 12px;
   font-weight: 700;
 }
+.optional-label { color: var(--muted); font-weight: 400; }
 .card-form textarea, .choice-field input[type="text"], .choice-field input:not([type]) {
   width: 100%;
   border: 1px solid #dfdfd7;

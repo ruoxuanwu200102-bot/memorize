@@ -2,6 +2,7 @@ const STORAGE_KEY = "pick-and-recall-cards-v1";
 const COLLECTIONS_STORAGE_KEY = "pick-and-recall-collections-v1";
 const PERFORMANCE_STORAGE_KEY = "pick-and-recall-performance-v1";
 const QUESTION_ATTEMPTS_STORAGE_KEY = "pick-and-recall-question-attempts-v1";
+const COLLECTIONS_MIGRATION_KEY = "pick-and-recall-collections-migration";
 const DECK_VERSION_KEY = "pick-and-recall-deck-version";
 const FEEDBACK_DURATION_MS = 1000;
 
@@ -734,6 +735,8 @@ const questionText = document.querySelector("#questionText");
 const questionMark = document.querySelector("#questionMark");
 const answers = document.querySelector("#answers");
 const feedback = document.querySelector("#feedback");
+const explanation = document.querySelector("#explanation");
+const nextButton = document.querySelector("#nextButton");
 const questionCounter = document.querySelector("#questionCounter");
 const scoreLabel = document.querySelector("#scoreLabel");
 const progressTrack = document.querySelector(".progress-track");
@@ -750,6 +753,7 @@ const formError = document.querySelector("#formError");
 let collections = loadCollections();
 let performanceEntries = loadPerformance();
 let questionAttempts = loadQuestionAttempts();
+migrateStarterCollection();
 let activeCollection = collections[0];
 let cards = activeCollection.cards;
 let studyCards = cards;
@@ -770,7 +774,7 @@ function loadCollections() {
       const parsed = JSON.parse(stored);
       if (Array.isArray(parsed) && parsed.length > 0 && parsed.every(isValidCollection)) {
         const merged = includeBundledCollections(parsed);
-        if (merged.length !== parsed.length) {
+        if (merged.length !== parsed.length || merged.some((collection, index) => collection !== parsed[index])) {
           try {
             localStorage.setItem(COLLECTIONS_STORAGE_KEY, JSON.stringify(merged));
           } catch (error) {
@@ -801,8 +805,25 @@ function loadCollections() {
 
 function includeBundledCollections(existingCollections) {
   const existingIds = new Set(existingCollections.map((collection) => collection.id));
+  const bundledById = new Map(bundledCollections.map((collection) => [collection.id, collection]));
+  const existingWithExplanations = existingCollections.map((collection) => {
+    const bundledCollection = bundledById.get(collection.id);
+    if (!bundledCollection) return collection;
+
+    const bundledCards = new Map(bundledCollection.cards.map((card) => [card.id, card]));
+    let updated = false;
+    const cards = collection.cards.map((card) => {
+      const bundledCard = bundledCards.get(card.id);
+      if ((!card.explanation || !card.explanation.trim()) && bundledCard?.explanation) {
+        updated = true;
+        return { ...card, explanation: bundledCard.explanation };
+      }
+      return card;
+    });
+    return updated ? { ...collection, cards } : collection;
+  });
   return [
-    ...existingCollections,
+    ...existingWithExplanations,
     ...bundledCollections.filter((collection) => !existingIds.has(collection.id))
   ];
 }
@@ -814,6 +835,69 @@ function isValidCollection(collection) {
     collection.name.trim().length > 0 &&
     Array.isArray(collection.cards) &&
     collection.cards.every(isValidCard);
+}
+
+function migrateStarterCollection() {
+  if (localStorage.getItem(COLLECTIONS_MIGRATION_KEY) === "1") return;
+
+  const originalCollection = collections.find((collection) => collection.id === "collection-default");
+  if (!originalCollection) {
+    localStorage.setItem(COLLECTIONS_MIGRATION_KEY, "1");
+    return;
+  }
+
+  const starterIds = new Set(starterCards.map((card) => card.id));
+  const starterDeck = originalCollection.cards.filter((card) => starterIds.has(card.id));
+  if (starterDeck.length === 0) {
+    localStorage.setItem(COLLECTIONS_MIGRATION_KEY, "1");
+    return;
+  }
+
+  const personalCollectionId = "collection-personal";
+  const existingPersonalCollection = collections.find((collection) => collection.id === personalCollectionId);
+  const personalCards = originalCollection.cards.filter((card) => !starterIds.has(card.id));
+  const existingPersonalCards = existingPersonalCollection ? existingPersonalCollection.cards : [];
+  const movedCardIds = new Set(personalCards.map((card) => card.id));
+  const nextCollections = collections.map((collection) => {
+    if (collection === originalCollection) {
+      return { ...collection, name: "Starter cards", cards: starterDeck };
+    }
+    if (collection === existingPersonalCollection) {
+      const savedIds = new Set(existingPersonalCards.map((card) => card.id));
+      return {
+        ...collection,
+        name: "My collection",
+        cards: [...existingPersonalCards, ...personalCards.filter((card) => !savedIds.has(card.id))]
+      };
+    }
+    return collection;
+  });
+  if (!existingPersonalCollection) {
+    nextCollections.push({
+      id: personalCollectionId,
+      name: "My collection",
+      cards: personalCards
+    });
+  }
+
+  const previousAttempts = questionAttempts;
+  questionAttempts = questionAttempts.map((attempt) =>
+    attempt.collectionId === originalCollection.id && movedCardIds.has(attempt.cardId)
+      ? { ...attempt, collectionId: personalCollectionId }
+      : attempt
+  );
+
+  try {
+    localStorage.setItem(COLLECTIONS_STORAGE_KEY, JSON.stringify(nextCollections));
+    if (!saveQuestionAttempts()) {
+      throw new Error("Could not save migrated question attempts.");
+    }
+    localStorage.setItem(COLLECTIONS_MIGRATION_KEY, "1");
+    collections = nextCollections;
+  } catch (error) {
+    questionAttempts = previousAttempts;
+    console.error("Could not separate the starter collection.", error);
+  }
 }
 
 function loadPerformance() {
@@ -1006,7 +1090,8 @@ function isValidCard(card) {
     card.choices.every((choice) => typeof choice === "string") &&
     Number.isInteger(card.answer) &&
     card.answer >= 0 &&
-    card.answer < 4;
+    card.answer < 4 &&
+    (card.explanation === undefined || typeof card.explanation === "string");
 }
 
 function saveCards() {
@@ -1050,6 +1135,12 @@ function renderCollections() {
     title.textContent = collection.name;
     count.textContent = `${collection.cards.length} ${collection.cards.length === 1 ? "card" : "cards"}`;
     details.append(title, count);
+    if (collection.id === "collection-default" && collection.name === "Starter cards") {
+      const note = document.createElement("p");
+      note.className = "collection-note";
+      note.textContent = "Example questions included with the app.";
+      details.append(note);
+    }
     const main = document.createElement("div");
     main.className = "collection-main";
     main.append(details, renderPerformance(collection));
@@ -1202,6 +1293,9 @@ function renderStudy() {
   answers.replaceChildren();
   feedback.textContent = "";
   feedback.classList.remove("is-wrong");
+  explanation.textContent = "";
+  explanation.classList.add("hidden");
+  nextButton.classList.add("hidden");
   answered = false;
 
   card.choices.forEach((choice, index) => {
@@ -1238,10 +1332,16 @@ function selectAnswer(selectedButton, selectedIndex, card) {
     correctCount += 1;
     scoreMarks += currentQuestionMark;
     feedback.textContent = "That's right. Nice work!";
+    advanceTimeout = window.setTimeout(() => {
+      advanceTimeout = null;
+      advanceQuestion();
+    }, FEEDBACK_DURATION_MS);
   } else {
     selectedButton.classList.add("incorrect");
-    feedback.textContent = `Not quite. The answer is ${String.fromCharCode(65 + card.answer)}.`;
+    feedback.textContent = `Not quite. The answer is ${String.fromCharCode(65 + card.answer)}: ${card.choices[card.answer]}.`;
     feedback.classList.add("is-wrong");
+    explanation.textContent = card.explanation || "No explanation is available for this question.";
+    explanation.classList.remove("hidden");
   }
   if (questionIndex === studyCards.length - 1 &&
       !recordPerformance(correctCount, studyCards.length, scoreMarks, maxScoreMarks)) {
@@ -1252,20 +1352,33 @@ function selectAnswer(selectedButton, selectedIndex, card) {
   const progress = Math.round(((questionIndex + 1) / studyCards.length) * 100);
   progressBar.style.width = `${progress}%`;
   progressTrack.setAttribute("aria-valuenow", String(progress));
-  advanceTimeout = window.setTimeout(() => {
-    advanceTimeout = null;
-    questionIndex += 1;
-    if (questionIndex >= studyCards.length) {
-      if (highMarkOnly) {
-        studyCards = cards.filter((question) => isHighMarkQuestion(question));
-      }
-      questionIndex = 0;
-      correctCount = 0;
-      scoreMarks = 0;
-      maxScoreMarks = studyCards.reduce((sum, question) => sum + getQuestionMark(question), 0);
+  if (!isCorrect) {
+    nextButton.classList.remove("hidden");
+    nextButton.innerHTML = questionIndex === studyCards.length - 1
+      ? 'Back to collections <span aria-hidden="true">→</span>'
+      : 'Next <span aria-hidden="true">→</span>';
+    nextButton.focus();
+  }
+}
+
+function advanceQuestion() {
+  if (!answered) return;
+  if (questionIndex === studyCards.length - 1) {
+    renderCollections();
+    showView(collectionsView);
+    return;
+  }
+  questionIndex += 1;
+  if (questionIndex >= studyCards.length) {
+    if (highMarkOnly) {
+      studyCards = cards.filter((question) => isHighMarkQuestion(question));
     }
-    renderStudy();
-  }, FEEDBACK_DURATION_MS);
+    questionIndex = 0;
+    correctCount = 0;
+    scoreMarks = 0;
+    maxScoreMarks = studyCards.reduce((sum, question) => sum + getQuestionMark(question), 0);
+  }
+  renderStudy();
 }
 
 function renderCardList() {
@@ -1289,6 +1402,11 @@ function renderCardList() {
     const mark = getQuestionMark(card);
     markDetail.textContent = `${mark === 1 ? "High" : "Lower"} mark: ${formatMarks(mark)}`;
     content.append(question, detail, markDetail);
+    if (card.explanation) {
+      const explanationDetail = document.createElement("small");
+      explanationDetail.textContent = `Explanation: ${card.explanation}`;
+      content.append(explanationDetail);
+    }
 
     const removeButton = document.createElement("button");
     removeButton.className = "delete-button";
@@ -1380,7 +1498,8 @@ cardForm.addEventListener("submit", (event) => {
     id: globalThis.crypto?.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
     question: String(data.get("question")).trim(),
     choices: [0, 1, 2, 3].map((index) => String(data.get(`choice${index}`)).trim()),
-    answer: Number(data.get("correctAnswer"))
+    answer: Number(data.get("correctAnswer")),
+    explanation: String(data.get("explanation")).trim()
   };
 
   if (!newCard.question || newCard.choices.some((choice) => !choice) || !Number.isInteger(newCard.answer)) {
@@ -1400,6 +1519,8 @@ cardForm.addEventListener("submit", (event) => {
   renderCollections();
   showView(cardsView);
 });
+
+nextButton.addEventListener("click", advanceQuestion);
 
 renderCollections();
 

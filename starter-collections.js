@@ -12,7 +12,8 @@ const bundledCollections = [
           "WebSocket Gateway",
           "PostgreSQL Service"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Matchmaking Service manages waiting queues, finds compatible opponents, and creates matches."
       },
       {
         "id": "chess-2",
@@ -23,7 +24,8 @@ const bundledCollections = [
           "Game Service",
           "Redis"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Game Service uses a chess rules library to validate moves and maintain authoritative game logic."
       },
       {
         "id": "chess-3",
@@ -34,7 +36,8 @@ const bundledCollections = [
           "Maintain client connections and deliver real-time events",
           "Persist all historical moves"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The gateway maintains persistent connections and distributes game updates."
       },
       {
         "id": "chess-4",
@@ -45,7 +48,8 @@ const bundledCollections = [
           "Every connected player",
           "PostgreSQL"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "One matcher per queue partition avoids competing matchers and simplifies ownership."
       },
       {
         "id": "chess-5",
@@ -56,7 +60,8 @@ const bundledCollections = [
           "The handler scales statelessly while the matcher owns queue processing",
           "To make both services process the same players"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Request handling is stateless and horizontally scalable. Matching requires controlled queue ownership."
       },
       {
         "id": "chess-6",
@@ -67,7 +72,8 @@ const bundledCollections = [
           "Game Service",
           "Authentication Service"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Game Service owns game state and clock calculations, so it is responsible for timeout scheduling."
       },
       {
         "id": "chess-7",
@@ -78,7 +84,8 @@ const bundledCollections = [
           "Serving static frontend files",
           "Managing user authentication exclusively"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Redis holds hot game state for fast reads and updates."
       },
       {
         "id": "chess-8",
@@ -89,7 +96,8 @@ const bundledCollections = [
           "Persistent relational data and game history",
           "Performing client-side clock interpolation"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "PostgreSQL stores durable records, including players, games, moves, and rating changes."
       },
       {
         "id": "chess-9",
@@ -100,7 +108,8 @@ const bundledCollections = [
           "Maintaining browser sessions",
           "Validating chess moves"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Kafka provides a replicated, partitioned event stream that supports recovery and replay."
       },
       {
         "id": "chess-10",
@@ -111,7 +120,8 @@ const bundledCollections = [
           "WebSocket Gateway",
           "Server-side Game Service"
         ],
-        "answer": 3
+        "answer": 3,
+        "explanation": "The server determines legal moves, official clock values, and game results.Section 2 — Matchmaking and Redis"
       },
       {
         "id": "chess-11",
@@ -122,7 +132,8 @@ const bundledCollections = [
           "Redis Sorted Set (ZSET)",
           "Redis Pub/Sub"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "ZSET supports ordered entries and efficient score-based selection."
       },
       {
         "id": "chess-12",
@@ -133,7 +144,8 @@ const bundledCollections = [
           "Browser type and device",
           "Game ID and move number"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Players should be grouped by compatible game settings and geographic region."
       },
       {
         "id": "chess-13",
@@ -144,7 +156,8 @@ const bundledCollections = [
           "Store all ratings in a Redis List",
           "Use timestamps as the only score"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The rating score allows the matcher to find players within a rating range."
       },
       {
         "id": "chess-14",
@@ -155,7 +168,8 @@ const bundledCollections = [
           "ZREM",
           "PUBLISH"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Successful removal claims the queue entry. Competing cancellation or matching operations can be arbitrated using the removal result."
       },
       {
         "id": "chess-15",
@@ -166,7 +180,8 @@ const bundledCollections = [
           "±50 → ±100 → ±200",
           "Ignore rating completely"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Matching begins with a close rating range and gradually relaxes restrictions."
       },
       {
         "id": "chess-16",
@@ -177,7 +192,8 @@ const bundledCollections = [
           "To eliminate rating calculations",
           "To move all queues into PostgreSQL"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Ownership simplifies concurrency and matchmaking fairness."
       },
       {
         "id": "chess-17",
@@ -188,7 +204,8 @@ const bundledCollections = [
           "Whichever operation successfully removes the entry using ZREM wins",
           "Both operations create games"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Atomic removal provides a clear arbitration point."
       },
       {
         "id": "chess-18",
@@ -199,7 +216,8 @@ const bundledCollections = [
           "Stop matching players",
           "Move all players into one PostgreSQL transaction"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Partitioning distributes load and reduces contention on hot queues."
       },
       {
         "id": "chess-19",
@@ -210,7 +228,8 @@ const bundledCollections = [
           "PostgreSQL cannot store UUIDs",
           "Redis supports SQL joins"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Queue entries are temporary operational state and benefit from fast in-memory operations."
       },
       {
         "id": "chess-20",
@@ -221,7 +240,8 @@ const bundledCollections = [
           "Delete their player accounts",
           "Wait for another matcher to confirm independently"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The matcher claims both queue entries and creates the game assignment.Section 3 — Move processing and correctness"
       },
       {
         "id": "chess-21",
@@ -232,7 +252,8 @@ const bundledCollections = [
           "Kafka",
           "gRPC streaming"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Joining and leaving a queue are straightforward request-response operations."
       },
       {
         "id": "chess-22",
@@ -243,7 +264,8 @@ const bundledCollections = [
           "WebSocket over WSS",
           "SMTP"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "WebSockets provide persistent, bidirectional communication."
       },
       {
         "id": "chess-23",
@@ -254,7 +276,8 @@ const bundledCollections = [
           "SMTP",
           "FTP"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "gRPC provides efficient, strongly typed service communication."
       },
       {
         "id": "chess-24",
@@ -265,7 +288,8 @@ const bundledCollections = [
           "To establish move ordering and detect duplicate or out-of-order moves",
           "To determine the player's region"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Move numbers establish the sequence within a game."
       },
       {
         "id": "chess-25",
@@ -276,7 +300,8 @@ const bundledCollections = [
           "Calculate the player's rating",
           "Generate a new game ID"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The same request can be retried without applying the move twice."
       },
       {
         "id": "chess-26",
@@ -287,7 +312,8 @@ const bundledCollections = [
           "Return the original result without applying the operation again",
           "Ignore the request without responding"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Idempotent processing allows safe retries and returns the previously recorded outcome."
       },
       {
         "id": "chess-27",
@@ -298,7 +324,8 @@ const bundledCollections = [
           "Browser cookies",
           "HTTP compression"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "An update succeeds only if the stored version matches the expected version."
       },
       {
         "id": "chess-28",
@@ -309,7 +336,8 @@ const bundledCollections = [
           "Only the valid update against the expected version can commit",
           "The database randomly chooses one"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "CAS ensures conflicting updates cannot both commit against the same version."
       },
       {
         "id": "chess-29",
@@ -320,7 +348,8 @@ const bundledCollections = [
           "To reduce WebSocket connections",
           "To improve matchmaking"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The Game Service validates moves before persistence. The tightened schema therefore removes the is_legal field."
       },
       {
         "id": "chess-30",
@@ -331,7 +360,8 @@ const bundledCollections = [
           "(game_id, move_number)",
           "server_received_at"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The composite primary key guarantees one stored move per move number per game.Section 4 — Chess clock implementation"
       },
       {
         "id": "chess-31",
@@ -342,7 +372,8 @@ const bundledCollections = [
           "The server's NTP-synchronized clock",
           "The player's operating system"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The server owns official time. NTP synchronization helps maintain consistent server clocks."
       },
       {
         "id": "chess-32",
@@ -353,7 +384,8 @@ const bundledCollections = [
           "Remaining time + increment",
           "Client time − server time"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "elapsed = now - turn_started_server_ms."
       },
       {
         "id": "chess-33",
@@ -364,7 +396,8 @@ const bundledCollections = [
           "Elapsed − increment",
           "Remaining × elapsed"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Subtract the time spent thinking from the previous remaining clock."
       },
       {
         "id": "chess-34",
@@ -375,7 +408,8 @@ const bundledCollections = [
           "After elapsed time is deducted and the player has not timed out",
           "Every second"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The player must still have time remaining before receiving the increment."
       },
       {
         "id": "chess-35",
@@ -386,7 +420,8 @@ const bundledCollections = [
           "The player loses on time",
           "Restart the game"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "A non-positive remaining clock means flag fall."
       },
       {
         "id": "chess-36",
@@ -397,7 +432,8 @@ const bundledCollections = [
           "Delete the clock state",
           "Pause both clocks"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The opponent's clock starts from the new server timestamp."
       },
       {
         "id": "chess-37",
@@ -408,7 +444,8 @@ const bundledCollections = [
           "To calculate elapsed time only when an event requires it",
           "To eliminate timeout handling"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Time is derived using timestamps instead of continuously persisted ticks."
       },
       {
         "id": "chess-38",
@@ -419,7 +456,8 @@ const bundledCollections = [
           "WebSocket encryption",
           "Rating calculations"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Versioning prevents conflicting clock updates from being committed simultaneously."
       },
       {
         "id": "chess-39",
@@ -430,7 +468,8 @@ const bundledCollections = [
           "Schedule and recover game timeout deadlines",
           "Store completed PGN files"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Timeout deadlines are stored as sorted scores so workers can efficiently query expired timers."
       },
       {
         "id": "chess-40",
@@ -441,7 +480,8 @@ const bundledCollections = [
           "Provide a fast local timeout scheduling mechanism",
           "Calculate player ratings"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The owner uses a local timer wheel for fast detection, backed by Redis deadline data.Section 5 — WebSocket and client synchronization"
       },
       {
         "id": "chess-41",
@@ -452,7 +492,8 @@ const bundledCollections = [
           "game.ended",
           "game.snapshot"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "game.matched communicates the game ID, assigned color, and opponent information."
       },
       {
         "id": "chess-42",
@@ -463,7 +504,8 @@ const bundledCollections = [
           "game.move",
           "game.timeout"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "game.move contains the move number, UCI move, resulting FEN, and next turn."
       },
       {
         "id": "chess-43",
@@ -474,7 +516,8 @@ const bundledCollections = [
           "game.matched",
           "game.resign"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "game.clock_sync includes remaining times and server_now_ms."
       },
       {
         "id": "chess-44",
@@ -485,7 +528,8 @@ const bundledCollections = [
           "game.ended",
           "game.clock_sync"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "game.ended reports the result and reason, such as timeout or resignation."
       },
       {
         "id": "chess-45",
@@ -496,7 +540,8 @@ const bundledCollections = [
           "PostgreSQL sends the clock directly to the browser",
           "The client pauses the clock between messages"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The client uses server time offset and local interpolation for smooth display."
       },
       {
         "id": "chess-46",
@@ -507,7 +552,8 @@ const bundledCollections = [
           "The opponent's password",
           "A new rating"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The server uses this number to determine which moves the client missed."
       },
       {
         "id": "chess-47",
@@ -518,7 +564,8 @@ const bundledCollections = [
           "FEN, move count, both clocks, and server_now_ms",
           "Only the opponent's rating"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The snapshot contains the current authoritative game state."
       },
       {
         "id": "chess-48",
@@ -529,7 +576,8 @@ const bundledCollections = [
           "Store permanent game history",
           "Calculate chess ratings"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Consistent routing helps keep requests for the same game on its designated owner."
       },
       {
         "id": "chess-49",
@@ -540,7 +588,8 @@ const bundledCollections = [
           "Clients reconnect to another gateway and request a snapshot",
           "The database restarts"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Gateways are stateless and can be replaced without losing game state."
       },
       {
         "id": "chess-50",
@@ -551,7 +600,8 @@ const bundledCollections = [
           "REST cannot return JSON",
           "WebSocket automatically validates chess moves"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "WebSockets avoid repeated request overhead and allow the server to push updates.Section 6 — Disconnect, failover, and recovery"
       },
       {
         "id": "chess-51",
@@ -562,7 +612,8 @@ const bundledCollections = [
           "It continues running",
           "It adds increment time"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Disconnection does not stop the authoritative server clock."
       },
       {
         "id": "chess-52",
@@ -573,7 +624,8 @@ const bundledCollections = [
           "The opponent receives a rating bonus",
           "The clock resets"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The proposed design shows an opponent-disconnected notification after approximately five seconds."
       },
       {
         "id": "chess-53",
@@ -584,7 +636,8 @@ const bundledCollections = [
           "The other player loses automatically",
           "Both clocks stop permanently"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Disconnection policy determines the abandonment grace period and resulting forfeit."
       },
       {
         "id": "chess-54",
@@ -595,7 +648,8 @@ const bundledCollections = [
           "30 seconds",
           "5 minutes"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The new owner can take over after the old owner's lease expires, approximately two seconds in the proposed design."
       },
       {
         "id": "chess-55",
@@ -606,7 +660,8 @@ const bundledCollections = [
           "The client becomes the owner",
           "The game restarts from move one"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The replacement owner restores the active state and reconstructs timeout scheduling."
       },
       {
         "id": "chess-56",
@@ -617,7 +672,8 @@ const bundledCollections = [
           "Re-arm timers from the deadline ZSET",
           "Wait for another move"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The deadline ZSET acts as the recovery source for timeout scheduling."
       },
       {
         "id": "chess-57",
@@ -628,7 +684,8 @@ const bundledCollections = [
           "A new username",
           "Browser local storage"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Stale owner writes are rejected using ownership/version checks."
       },
       {
         "id": "chess-58",
@@ -639,7 +696,8 @@ const bundledCollections = [
           "Retry with the same idempotency_key and move_number",
           "Ask the opponent to submit the move"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Reusing the same identifiers enables deduplication during retries."
       },
       {
         "id": "chess-59",
@@ -650,7 +708,8 @@ const bundledCollections = [
           "Store data only in browser memory",
           "Delete old game states continuously"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "A Redis replica and Append-Only File persistence improve recovery. The durable event log provides another reconstruction path."
       },
       {
         "id": "chess-60",
@@ -661,7 +720,8 @@ const bundledCollections = [
           "Rebuild lost projections and recover committed game events",
           "Replace the WebSocket Gateway"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Event replay reconstructs state from the durable history.Section 7 — Database schema and data modeling"
       },
       {
         "id": "chess-61",
@@ -672,7 +732,8 @@ const bundledCollections = [
           "Many-to-zero",
           "No relationship"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "A player can participate in multiple games, either as White or Black."
       },
       {
         "id": "chess-62",
@@ -683,7 +744,8 @@ const bundledCollections = [
           "Many-to-one only",
           "No relationship"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Each game contains multiple move events."
       },
       {
         "id": "chess-63",
@@ -694,7 +756,8 @@ const bundledCollections = [
           "One-to-one",
           "No relationship"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Each active game has one corresponding clock state."
       },
       {
         "id": "chess-64",
@@ -705,7 +768,8 @@ const bundledCollections = [
           "In a Redis game hash",
           "In the matchmaking ZSET"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "ClockState is part of the active game state in Redis, not a separate PostgreSQL table."
       },
       {
         "id": "chess-65",
@@ -716,7 +780,8 @@ const bundledCollections = [
           "Kafka only",
           "Browser local storage"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "QueueEntry is transient matchmaking state and is kept in Redis."
       },
       {
         "id": "chess-66",
@@ -727,7 +792,8 @@ const bundledCollections = [
           "Browser version and IP address",
           "Queue status and region"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The FEN and clock values allow recovery from the latest committed move."
       },
       {
         "id": "chess-67",
@@ -738,7 +804,8 @@ const bundledCollections = [
           "To generate a username",
           "To replace the move number"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The version supports CAS and protects against conflicting updates."
       },
       {
         "id": "chess-68",
@@ -749,7 +816,8 @@ const bundledCollections = [
           "Store chess clock ticks",
           "Store queue entries"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "It records old and new ratings for each player and game."
       },
       {
         "id": "chess-69",
@@ -760,7 +828,8 @@ const bundledCollections = [
           "At game end",
           "Before matchmaking"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "PGN is the completed game's notation and can be generated when the game finishes."
       },
       {
         "id": "chess-70",
@@ -771,7 +840,8 @@ const bundledCollections = [
           "The client validates all moves",
           "It is replaced by the player's rating"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Only validated moves enter the durable move history.Section 8 — Kafka, durability, and event processing"
       },
       {
         "id": "chess-71",
@@ -782,7 +852,8 @@ const bundledCollections = [
           "Durable write-ahead event log",
           "WebSocket connection"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The event log is durable and replayable. Other stores can be reconstructed from it."
       },
       {
         "id": "chess-72",
@@ -793,7 +864,8 @@ const bundledCollections = [
           "After the required replication quorum confirms the write",
           "Before validation"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Acknowledgment should happen only after the durability requirement is satisfied."
       },
       {
         "id": "chess-73",
@@ -804,7 +876,8 @@ const bundledCollections = [
           "Only the leader stores the event",
           "Every consumer must process the event before the producer receives acknowledgment"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "It provides stronger write durability through replica acknowledgments."
       },
       {
         "id": "chess-74",
@@ -815,7 +888,8 @@ const bundledCollections = [
           "Create two WebSocket connections",
           "Duplicate all game IDs"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "It enforces a minimum replica requirement when used with the appropriate producer acknowledgment configuration."
       },
       {
         "id": "chess-75",
@@ -826,7 +900,8 @@ const bundledCollections = [
           "Automatic chess move validation",
           "Automatic clock synchronization"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Events sharing a partition key can be processed in order within that partition."
       },
       {
         "id": "chess-76",
@@ -837,7 +912,8 @@ const bundledCollections = [
           "game_id",
           "Browser language"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "All events for a game should be routed to the same partition to preserve per-game ordering."
       },
       {
         "id": "chess-77",
@@ -848,7 +924,8 @@ const bundledCollections = [
           "Before receiving the message",
           "Only when the game ends"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Committing after processing prevents messages from being marked complete before their effects are applied."
       },
       {
         "id": "chess-78",
@@ -859,7 +936,8 @@ const bundledCollections = [
           "Kafka does not support partitions",
           "Consumers cannot store offsets"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "A retry may deliver the same event again, so processing must safely handle duplicates."
       },
       {
         "id": "chess-79",
@@ -870,7 +948,8 @@ const bundledCollections = [
           "Manage browser clocks",
           "Create matchmaking queues"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The relay reads persisted outbox records and publishes them without risking a lost event from a failed dual write."
       },
       {
         "id": "chess-80",
@@ -881,7 +960,8 @@ const bundledCollections = [
           "Retry publication from the outbox",
           "Ask the client to recreate the database transaction"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The outbox record remains available for the relay to retry.Section 9 — Reliability, performance, and scaling techniques"
       },
       {
         "id": "chess-81",
@@ -892,7 +972,8 @@ const bundledCollections = [
           "Encrypt chess moves",
           "Store PGN files"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Leases establish which server currently owns processing responsibilities."
       },
       {
         "id": "chess-82",
@@ -903,7 +984,8 @@ const bundledCollections = [
           "Synchronize client animations",
           "Compress Kafka messages"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Fencing ensures an old owner cannot modify state after ownership has transferred."
       },
       {
         "id": "chess-83",
@@ -914,7 +996,8 @@ const bundledCollections = [
           "Store chess clocks",
           "Replace database transactions"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Circuit breakers temporarily stop calls to unhealthy services and prevent cascading failures."
       },
       {
         "id": "chess-84",
@@ -925,7 +1008,8 @@ const bundledCollections = [
           "Delete all Kafka partitions",
           "Pause every chess game"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Load shedding protects critical services when demand exceeds capacity."
       },
       {
         "id": "chess-85",
@@ -936,7 +1020,8 @@ const bundledCollections = [
           "To eliminate retries",
           "To guarantee every request is immediately accepted"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Bounded queues create backpressure rather than allowing overload to accumulate indefinitely."
       },
       {
         "id": "chess-86",
@@ -947,7 +1032,8 @@ const bundledCollections = [
           "Increase clock increment",
           "Improve rating accuracy"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Randomized retry timing prevents large numbers of clients from retrying simultaneously."
       },
       {
         "id": "chess-87",
@@ -958,7 +1044,8 @@ const bundledCollections = [
           "Increase database replication",
           "Store player ratings"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Retry budgets prevent retries from overwhelming an already struggling system."
       },
       {
         "id": "chess-88",
@@ -969,7 +1056,8 @@ const bundledCollections = [
           "Replace the database",
           "Stop monitoring"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Canary releases reduce the risk of introducing failures across the entire system."
       },
       {
         "id": "chess-89",
@@ -980,7 +1068,8 @@ const bundledCollections = [
           "Eliminate database migrations",
           "Remove historical records"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Compatible changes support rolling deployments without breaking older service versions."
       },
       {
         "id": "chess-90",
@@ -991,7 +1080,8 @@ const bundledCollections = [
           "Chessboard rendering alone",
           "Static CSS files"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Kafka partition capacity and real-time message fan-out are likely scaling pressure points. Both should scale horizontally by game ID.Section 10 — Advanced tradeoffs and interview scenarios"
       },
       {
         "id": "chess-91",
@@ -1002,7 +1092,8 @@ const bundledCollections = [
           "Redis automatically creates PGN files",
           "Redis eliminates the need for persistence"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Redis is suitable for the hot path, while durable storage protects game history."
       },
       {
         "id": "chess-92",
@@ -1013,7 +1104,8 @@ const bundledCollections = [
           "PostgreSQL provides WebSocket connections",
           "Redis replaces all event logs"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The hybrid approach balances low latency with persistent records."
       },
       {
         "id": "chess-93",
@@ -1024,7 +1116,8 @@ const bundledCollections = [
           "Redis cannot store numbers",
           "WebSockets cannot transmit clocks"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Event-based subtraction avoids continuously updating the database."
       },
       {
         "id": "chess-94",
@@ -1035,7 +1128,8 @@ const bundledCollections = [
           "Strict matching improves rating fairness but can increase waiting time",
           "Both approaches are identical"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Dynamic rating windows balance the two objectives."
       },
       {
         "id": "chess-95",
@@ -1046,7 +1140,8 @@ const bundledCollections = [
           "Because Kafka only sends one message",
           "Because the client never disconnects"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Distributed systems commonly use retries, so operations must safely handle duplicate delivery."
       },
       {
         "id": "chess-96",
@@ -1057,7 +1152,8 @@ const bundledCollections = [
           "To calculate RTT",
           "To generate game IDs"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "A unique constraint and atomic persistence ensure the operation and its deduplication record cannot become inconsistent."
       },
       {
         "id": "chess-97",
@@ -1068,7 +1164,8 @@ const bundledCollections = [
           "Pause a chess clock",
           "Extend the player's matchmaking window"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The record must remain available for as long as a request might legitimately be retried."
       },
       {
         "id": "chess-98",
@@ -1079,7 +1176,8 @@ const bundledCollections = [
           "Choose the key based on the ordering requirement",
           "Choose a random key for every event"
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Ordering is guaranteed within a partition, so related events requiring order should share a key."
       },
       {
         "id": "chess-99",
@@ -1090,7 +1188,8 @@ const bundledCollections = [
           "Eliminate replication",
           "Prevent all network failures"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Batching amortizes write overhead, but introduces latency. Batch by size or time, whichever comes first."
       },
       {
         "id": "chess-100",
@@ -1718,7 +1817,8 @@ const bundledCollections = [
           "REST does not support synchronous requests.",
           "GPU workers cannot communicate with APIs."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Video generation takes approximately three minutes. The API should immediately acknowledge the request and return a durable job_id."
       },
       {
         "id": "video-2",
@@ -1729,7 +1829,8 @@ const bundledCollections = [
           "HTTP 202 Accepted and a job ID.",
           "HTTP 500 and a retry instruction."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "HTTP 202 means the request has been accepted for asynchronous processing, not that generation is complete."
       },
       {
         "id": "video-3",
@@ -1740,7 +1841,8 @@ const bundledCollections = [
           "Artifact Storage.",
           "Client Application."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The Scheduler selects eligible queued jobs and matches them with available workers."
       },
       {
         "id": "video-4",
@@ -1751,7 +1853,8 @@ const bundledCollections = [
           "Five.",
           "One."
         ],
-        "answer": 3
+        "answer": 3,
+        "explanation": "One worker handles one active video at a time. This simplifies GPU memory management, isolation, and scheduling."
       },
       {
         "id": "video-5",
@@ -1762,7 +1865,8 @@ const bundledCollections = [
           "Workers must never restart.",
           "Every job must use a different GPU."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Once the system acknowledges a job, it must persist the job durably so it can recover after crashes."
       },
       {
         "id": "video-6",
@@ -1773,7 +1877,8 @@ const bundledCollections = [
           "500 milliseconds.",
           "3 minutes."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The API should acknowledge job creation within 500 ms at P95."
       },
       {
         "id": "video-7",
@@ -1784,7 +1889,8 @@ const bundledCollections = [
           "Less than 5 minutes.",
           "Less than 10 minutes."
         ],
-        "answer": 0
+        "answer": 0,
+        "explanation": "Scheduling should happen quickly when capacity exists. GPU shortages can increase queue waiting time."
       },
       {
         "id": "video-8",
@@ -1795,7 +1901,8 @@ const bundledCollections = [
           "10 seconds.",
           "5 seconds."
         ],
-        "answer": 3
+        "answer": 3,
+        "explanation": "Users should see progress updates within approximately five seconds."
       },
       {
         "id": "video-9",
@@ -1806,7 +1913,8 @@ const bundledCollections = [
           "No more than 10 minutes.",
           "No work can ever be lost."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Checkpointing every 20–30 seconds helps bound wasted GPU work."
       },
       {
         "id": "video-10",
@@ -1817,7 +1925,8 @@ const bundledCollections = [
           "Queue jobs, expose estimated waiting time, and enforce admission control.",
           "Delete low-priority jobs automatically."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The system must acknowledge finite GPU capacity honestly. Queue wait can exceed the scheduling target during shortages.Section 2 — Capacity estimationQuestions 11–20"
       },
       {
         "id": "video-11",
@@ -1828,7 +1937,8 @@ const bundledCollections = [
           "100,000.",
           "1 million."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The system handles 100K video generations per day."
       },
       {
         "id": "video-12",
@@ -1839,7 +1949,8 @@ const bundledCollections = [
           "20 jobs/sec.",
           "100 jobs/sec."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Peak submission rate is 20 jobs per second."
       },
       {
         "id": "video-13",
@@ -1850,7 +1961,8 @@ const bundledCollections = [
           "3 minutes.",
           "10 minutes."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Average generation time is 180 seconds."
       },
       {
         "id": "video-14",
@@ -1861,7 +1973,8 @@ const bundledCollections = [
           "3,600.",
           "20,000."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "20×180=3,60020×180=3,600Using Little's Law:Concurrency=ArrivalRate×ProcessingTimeConcurrency=ArrivalRate×ProcessingTime"
       },
       {
         "id": "video-15",
@@ -1872,7 +1985,8 @@ const bundledCollections = [
           "3,960, approximately 4,000.",
           "5,000."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "3600×1.10=39603600×1.10=3960The warm buffer helps accommodate demand and worker availability fluctuations."
       },
       {
         "id": "video-16",
@@ -1883,7 +1997,8 @@ const bundledCollections = [
           "360.",
           "720."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "With 3,600 running workers and a heartbeat every 10 seconds:3600/10=3603600/10=360"
       },
       {
         "id": "video-17",
@@ -1894,7 +2009,8 @@ const bundledCollections = [
           "720.",
           "3,600."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Workers send progress updates every five seconds:3600/5=7203600/5=720"
       },
       {
         "id": "video-18",
@@ -1905,7 +2021,8 @@ const bundledCollections = [
           "2.5 TB.",
           "25 TB."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "100,000×25MB=2.5TB100,000×25MB=2.5TBThis is the approximate daily final-artifact volume using decimal units."
       },
       {
         "id": "video-19",
@@ -1916,7 +2033,8 @@ const bundledCollections = [
           "GPU capacity, cold starts, and preemption recovery.",
           "User authentication."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The control plane is relatively lightweight. GPU resource management and lost computation are the major challenges."
       },
       {
         "id": "video-20",
@@ -1927,7 +2045,8 @@ const bundledCollections = [
           "Store checkpoints in the API server's memory.",
           "Delete checkpoints before uploading them."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Checkpoints can create substantial storage overhead. Retaining only recent checkpoints reduces cost.Section 3 — Data model and relationshipsQuestions 21–30"
       },
       {
         "id": "video-21",
@@ -1938,7 +2057,8 @@ const bundledCollections = [
           "To avoid using UUIDs.",
           "To store video files directly in PostgreSQL."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "One logical video request can have multiple execution attempts due to preemption, retries, or worker failures."
       },
       {
         "id": "video-22",
@@ -1949,7 +2069,8 @@ const bundledCollections = [
           "The job is deleted.",
           "The user must submit the request again."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The logical job stays the same. A new JobAttempt is created."
       },
       {
         "id": "video-23",
@@ -1960,7 +2081,8 @@ const bundledCollections = [
           "JobAttempt.",
           "JobEvent."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "JobAttempt stores attempt number, worker ID, fencing token, lease, checkpoint, and attempt status."
       },
       {
         "id": "video-24",
@@ -1971,7 +2093,8 @@ const bundledCollections = [
           "progress_pct.",
           "gpu_type."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Repeated requests using the same idempotency key should return the existing job rather than creating another job."
       },
       {
         "id": "video-25",
@@ -1982,7 +2105,8 @@ const bundledCollections = [
           "fencing_token.",
           "duration_sec."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Every attempt gets a unique fencing token. Writes with outdated tokens are rejected."
       },
       {
         "id": "video-26",
@@ -1993,7 +2117,8 @@ const bundledCollections = [
           "JobEvent.",
           "GenerationJob."
         ],
-        "answer": 0
+        "answer": 0,
+        "explanation": "Worker stores provider, GPU type, region, lifecycle status, current job, and heartbeat information."
       },
       {
         "id": "video-27",
@@ -2004,7 +2129,8 @@ const bundledCollections = [
           "Worker.",
           "User."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Artifact stores object keys, sizes, checksums, types, and expiration times."
       },
       {
         "id": "video-28",
@@ -2015,7 +2141,8 @@ const bundledCollections = [
           "Many-to-many.",
           "No relationship."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "One job can have multiple attempts throughout its lifecycle."
       },
       {
         "id": "video-29",
@@ -2026,7 +2153,8 @@ const bundledCollections = [
           "Many-to-many.",
           "No relationship."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "A job can have input artifacts, multiple checkpoints, and a final video artifact."
       },
       {
         "id": "video-30",
@@ -2037,7 +2165,8 @@ const bundledCollections = [
           "Replace the job database.",
           "Store authentication credentials."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Events such as queued, leased, progress, checkpointed, completed, and failed provide an audit trail and support event history APIs.Section 4 — API designQuestions 31–40"
       },
       {
         "id": "video-31",
@@ -2048,7 +2177,8 @@ const bundledCollections = [
           "DELETE.",
           "PATCH."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "POST /api/video-generations creates a new asynchronous generation request."
       },
       {
         "id": "video-32",
@@ -2059,7 +2189,8 @@ const bundledCollections = [
           "/api/artifacts",
           "/api/models"
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The client uses GET to retrieve status, progress, attempt number, result URL, and failure reason."
       },
       {
         "id": "video-33",
@@ -2070,7 +2201,8 @@ const bundledCollections = [
           "DELETE.",
           "OPTIONS."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "DELETE /api/video-generations/{job_id} requests cancellation."
       },
       {
         "id": "video-34",
@@ -2081,7 +2213,8 @@ const bundledCollections = [
           "UDP.",
           "FTP."
         ],
-        "answer": 0
+        "answer": 0,
+        "explanation": "REST is simple and suitable for client-facing asynchronous job creation and status retrieval."
       },
       {
         "id": "video-35",
@@ -2092,7 +2225,8 @@ const bundledCollections = [
           "FTP.",
           "HTML."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "gRPC provides efficient, typed communication for worker registration, leasing, heartbeats, progress, and completion."
       },
       {
         "id": "video-36",
@@ -2103,7 +2237,8 @@ const bundledCollections = [
           "SQL polling only.",
           "DNS."
         ],
-        "answer": 0
+        "answer": 0,
+        "explanation": "Server-Sent Events and webhooks allow the system to notify clients without requiring constant polling."
       },
       {
         "id": "video-37",
@@ -2114,7 +2249,8 @@ const bundledCollections = [
           "GPU password.",
           "Worker operating-system credentials."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The client needs enough information to understand the current execution state and retrieve the final video."
       },
       {
         "id": "video-38",
@@ -2125,7 +2261,8 @@ const bundledCollections = [
           "To reject writes from stale attempts.",
           "To calculate video resolution."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The latest fencing token identifies the valid attempt. Old workers cannot renew expired or superseded attempts."
       },
       {
         "id": "video-39",
@@ -2136,7 +2273,8 @@ const bundledCollections = [
           "/internal/artifacts/delete",
           "/api/users/register"
         ],
-        "answer": 0
+        "answer": 0,
+        "explanation": "A worker registers itself and advertises its capabilities and availability."
       },
       {
         "id": "video-40",
@@ -2147,7 +2285,8 @@ const bundledCollections = [
           "Terminate the existing job.",
           "Assign a second GPU."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Idempotency protects against network retries and duplicate submissions.Section 5 — High-level architectureQuestions 41–50"
       },
       {
         "id": "video-41",
@@ -2158,7 +2297,8 @@ const bundledCollections = [
           "GPU Worker.",
           "Lease Monitor."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "API Service validates the request, checks idempotency, persists the job, and acknowledges the client."
       },
       {
         "id": "video-42",
@@ -2169,7 +2309,8 @@ const bundledCollections = [
           "API Gateway.",
           "JobEvent Service."
         ],
-        "answer": 0
+        "answer": 0,
+        "explanation": "Capacity Manager monitors queue depth, waiting time, and idle worker buffers, then scales GPU pools."
       },
       {
         "id": "video-43",
@@ -2180,7 +2321,8 @@ const bundledCollections = [
           "Lease Monitor.",
           "Client."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Lease Monitor detects worker failures and triggers attempt recovery."
       },
       {
         "id": "video-44",
@@ -2191,7 +2333,8 @@ const bundledCollections = [
           "Permanent video storage.",
           "GPU execution engine."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Redis accelerates candidate lookup, but PostgreSQL remains the source of truth."
       },
       {
         "id": "video-45",
@@ -2202,7 +2345,8 @@ const bundledCollections = [
           "Local worker memory.",
           "Object storage."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "PostgreSQL protects job state and authoritative transitions."
       },
       {
         "id": "video-46",
@@ -2213,7 +2357,8 @@ const bundledCollections = [
           "To eliminate all retries.",
           "To make workers execute multiple jobs."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The job row and outbox event are written in the same PostgreSQL transaction. A dispatcher later publishes the event to Redis."
       },
       {
         "id": "video-47",
@@ -2224,7 +2369,8 @@ const bundledCollections = [
           "All workers terminate.",
           "All completed videos disappear."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Redis is an optimization. Durable job state and ready events allow queue reconstruction."
       },
       {
         "id": "video-48",
@@ -2235,7 +2381,8 @@ const bundledCollections = [
           "It eliminates PostgreSQL.",
           "It guarantees zero network latency."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Ephemeral workers can disappear unexpectedly. Pull scheduling reduces wasted assignments and naturally supports one job per worker."
       },
       {
         "id": "video-49",
@@ -2246,7 +2393,8 @@ const bundledCollections = [
           "Delete the entire job database.",
           "Ignore the warning."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "A draining worker should finish or checkpoint existing work but accept no new assignments."
       },
       {
         "id": "video-50",
@@ -2257,7 +2405,8 @@ const bundledCollections = [
           "To remove the need for scheduling.",
           "To store final video artifacts."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Different models and GPU requirements may not be compatible. Queue partitioning reduces head-of-line blocking.Section 6 — Scheduling, leases, and fencing tokensQuestions 51–60"
       },
       {
         "id": "video-51",
@@ -2268,7 +2417,8 @@ const bundledCollections = [
           "Every worker must process five jobs.",
           "Redis must always be available."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "This prevents conflicting execution and finalization."
       },
       {
         "id": "video-52",
@@ -2279,7 +2429,8 @@ const bundledCollections = [
           "Delete PostgreSQL records.",
           "Create a final video."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Redis provides candidate job IDs, but those IDs must be validated against PostgreSQL."
       },
       {
         "id": "video-53",
@@ -2290,7 +2441,8 @@ const bundledCollections = [
           "By assigning random job IDs.",
           "By checking client IP addresses."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The authoritative state transition occurs transactionally in the database."
       },
       {
         "id": "video-54",
@@ -2301,7 +2453,8 @@ const bundledCollections = [
           "30 seconds.",
           "5 minutes."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "The initial lease expires after 30 seconds unless renewed."
       },
       {
         "id": "video-55",
@@ -2312,7 +2465,8 @@ const bundledCollections = [
           "Every 10 seconds.",
           "Every 60 seconds."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Heartbeats renew the lease and report worker liveness."
       },
       {
         "id": "video-56",
@@ -2323,7 +2477,8 @@ const bundledCollections = [
           "The entire job database is deleted.",
           "The client must resubmit the job."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Lease expiration is the reliable mechanism for detecting lost workers."
       },
       {
         "id": "video-57",
@@ -2334,7 +2489,8 @@ const bundledCollections = [
           "A video compression format.",
           "A Redis queue name."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Each attempt gets a unique fencing token. A stale worker cannot modify the job after a newer attempt takes over."
       },
       {
         "id": "video-58",
@@ -2345,7 +2501,8 @@ const bundledCollections = [
           "Reject the old worker's writes because its fencing token is stale.",
           "Delete both attempts."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "This protects against split-brain execution."
       },
       {
         "id": "video-59",
@@ -2356,7 +2513,8 @@ const bundledCollections = [
           "Both are equally authoritative.",
           "The worker chooses randomly."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "PostgreSQL is the source of truth. Stale Redis hints are acceptable because the final claim is protected by database state."
       },
       {
         "id": "video-60",
@@ -2367,7 +2525,8 @@ const bundledCollections = [
           "It makes video generation instantaneous.",
           "It prevents all provider failures."
         ],
-        "answer": 0
+        "answer": 0,
+        "explanation": "A freshly booted worker can immediately pull a compatible queued job rather than waiting for an external push assignment.Section 7 — Checkpointing and failure recoveryQuestions 61–70"
       },
       {
         "id": "video-61",
@@ -2378,7 +2537,8 @@ const bundledCollections = [
           "Reduce API request size.",
           "Replace job scheduling."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Checkpoints preserve intermediate generation state so another worker can resume."
       },
       {
         "id": "video-62",
@@ -2389,7 +2549,8 @@ const bundledCollections = [
           "Every 30 seconds.",
           "Every 10 minutes."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Thirty seconds is a practical initial balance between checkpoint overhead and lost GPU work."
       },
       {
         "id": "video-63",
@@ -2400,7 +2561,8 @@ const bundledCollections = [
           "Keep only the first checkpoint.",
           "Never save checkpoints."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "This limits storage consumption while retaining a useful recovery point."
       },
       {
         "id": "video-64",
@@ -2411,7 +2573,8 @@ const bundledCollections = [
           "Only in GPU memory.",
           "In Redis cache only."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Object storage survives worker termination and allows replacement workers to retrieve checkpoint data."
       },
       {
         "id": "video-65",
@@ -2422,7 +2585,8 @@ const bundledCollections = [
           "Mark the job completed.",
           "Delete the job."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The replacement worker should restore the latest checkpoint to minimize recomputation."
       },
       {
         "id": "video-66",
@@ -2433,7 +2597,8 @@ const bundledCollections = [
           "Ignore the failed attempt forever.",
           "Return an empty video."
         ],
-        "answer": 0
+        "answer": 0,
+        "explanation": "Without a recovery point, the job must restart from the beginning."
       },
       {
         "id": "video-67",
@@ -2444,7 +2609,8 @@ const bundledCollections = [
           "No overhead at all.",
           "More worker failures."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Frequent checkpointing reduces recomputation but introduces storage and performance overhead."
       },
       {
         "id": "video-68",
@@ -2455,7 +2621,8 @@ const bundledCollections = [
           "No recovery capability.",
           "More API traffic only."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Sparse checkpoints are cheaper but increase the amount of work lost during preemption."
       },
       {
         "id": "video-69",
@@ -2466,7 +2633,8 @@ const bundledCollections = [
           "Video resolution.",
           "Queue partition name."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The system cannot depend on provider warnings. Lease monitoring provides its own failure-detection mechanism."
       },
       {
         "id": "video-70",
@@ -2477,7 +2645,8 @@ const bundledCollections = [
           "PostgreSQL generates videos.",
           "GPU providers cannot process tasks."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Your service owns the durable job lifecycle, retry history, and recovery process.Section 8 — Cancellation and failure handlingQuestions 71–80"
       },
       {
         "id": "video-71",
@@ -2488,7 +2657,8 @@ const bundledCollections = [
           "Start it immediately.",
           "Assign it to another worker."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "A queued job has no active execution, so it can be cancelled immediately."
       },
       {
         "id": "video-72",
@@ -2499,7 +2669,8 @@ const bundledCollections = [
           "Mark it completed.",
           "Ignore the request until generation finishes."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The system must persist the cancellation request before attempting to stop execution."
       },
       {
         "id": "video-73",
@@ -2510,7 +2681,8 @@ const bundledCollections = [
           "It always stops work immediately.",
           "It never requires retries."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The worker receives cancellation intent through its next heartbeat. The disadvantage is notification delay."
       },
       {
         "id": "video-74",
@@ -2521,7 +2693,8 @@ const bundledCollections = [
           "It guarantees GPU release immediately.",
           "It removes the need for durable cancellation state."
         ],
-        "answer": 0
+        "answer": 0,
+        "explanation": "Direct RPC can reduce cancellation delay but introduces routing, retry, and unreachable-worker handling."
       },
       {
         "id": "video-75",
@@ -2532,7 +2705,8 @@ const bundledCollections = [
           "Hybrid: durable cancel intent, direct idempotent stop, heartbeat fallback.",
           "Never allow running jobs to be cancelled."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "Persist the cancellation intent first, try direct notification, and use heartbeat delivery as a fallback."
       },
       {
         "id": "video-76",
@@ -2543,7 +2717,8 @@ const bundledCollections = [
           "After the worker confirms stopping or the lease expires and the attempt is declared lost.",
           "Before the worker receives the cancellation."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "A cancellation request is not proof that GPU computation has stopped."
       },
       {
         "id": "video-77",
@@ -2554,7 +2729,8 @@ const bundledCollections = [
           "Mark the job completed.",
           "Assign another worker immediately without checking the attempt."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Lost replies do not prove that the stop request failed or succeeded."
       },
       {
         "id": "video-78",
@@ -2565,7 +2741,8 @@ const bundledCollections = [
           "Stop the newest attempt.",
           "Delete the user account."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Cancellation must target the exact active attempt. Otherwise, an old command could stop a replacement worker."
       },
       {
         "id": "video-79",
@@ -2576,7 +2753,8 @@ const bundledCollections = [
           "Use a conditional database state transition so only one valid outcome wins.",
           "Allow both states."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "An atomic conditional transition prevents contradictory terminal outcomes. Once completed, a job stays completed; if cancellation wins, late success cannot publish."
       },
       {
         "id": "video-80",
@@ -2587,7 +2765,8 @@ const bundledCollections = [
           "Mark the job completed.",
           "Delete all checkpoints."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Lease monitoring allows the system to recover even when the provider gives no shutdown warning.Section 9 — Fair scheduling and trade-offsQuestions 81–90"
       },
       {
         "id": "video-81",
@@ -2598,7 +2777,8 @@ const bundledCollections = [
           "Deficit round-robin.",
           "Utilization-aware preemption."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "FIFO processes jobs in arrival order. It is simple but can allow one tenant's burst to starve others."
       },
       {
         "id": "video-82",
@@ -2609,7 +2789,8 @@ const bundledCollections = [
           "Total video file size.",
           "Model accuracy."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Each tenant receives an equal turn in dispatching, but this does not guarantee equal GPU consumption."
       },
       {
         "id": "video-83",
@@ -2620,7 +2801,8 @@ const bundledCollections = [
           "It requires no scheduler.",
           "It always causes deadlocks."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Equal numbers of job starts do not mean equal resource consumption."
       },
       {
         "id": "video-84",
@@ -2631,7 +2813,8 @@ const bundledCollections = [
           "Deficit round-robin or weighted fair queueing using GPU-seconds.",
           "Random selection."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "These policies account for actual GPU time and can support explicit tenant weights."
       },
       {
         "id": "video-85",
@@ -2642,7 +2825,8 @@ const bundledCollections = [
           "Both tenants receive 50%.",
           "Tenant B receives twice as much GPU time."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "2/(2+1)=66.7%2/(2+1)=66.7%Weights represent resource shares, not necessarily job counts."
       },
       {
         "id": "video-86",
@@ -2653,7 +2837,8 @@ const bundledCollections = [
           "Random tenant selection.",
           "Round-robin without accounting."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "This balances business priority, actual resource consumption, and starvation prevention."
       },
       {
         "id": "video-87",
@@ -2664,7 +2849,8 @@ const bundledCollections = [
           "To eliminate checkpoints.",
           "To reduce video duration."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Aging gradually improves the effective priority of waiting jobs."
       },
       {
         "id": "video-88",
@@ -2675,7 +2861,8 @@ const bundledCollections = [
           "They require Redis.",
           "They cannot support priorities."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Fairness is enforced at dispatch boundaries. Checkpoint-based preemption is needed for stronger responsiveness."
       },
       {
         "id": "video-89",
@@ -2686,7 +2873,8 @@ const bundledCollections = [
           "To eliminate scheduling.",
           "To avoid object storage."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Model runtime and GPU memory requirements make per-job isolation valuable."
       },
       {
         "id": "video-90",
@@ -2697,7 +2885,8 @@ const bundledCollections = [
           "Assigning all jobs to one GPU.",
           "Disabling worker heartbeats."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The scheduler can use rolling utilization windows and cooldowns to reduce unnecessary preemption and thrashing.Section 10 — Advanced interview scenariosQuestions 91–100"
       },
       {
         "id": "video-91",
@@ -2708,7 +2897,8 @@ const bundledCollections = [
           "Drop every request.",
           "Ignore the queue."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The running set remains capped by available GPUs. The admission queue absorbs bursts, while admission control protects the system."
       },
       {
         "id": "video-92",
@@ -2719,7 +2909,8 @@ const bundledCollections = [
           "HTTP 202 for every request regardless of capacity.",
           "HTTP 404."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Admission control should reject excess submissions explicitly rather than accepting unlimited work."
       },
       {
         "id": "video-93",
@@ -2730,7 +2921,8 @@ const bundledCollections = [
           "Reduce database consistency.",
           "Eliminate all GPU failures."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Maintaining warm capacity allows the system to respond more quickly when demand rises."
       },
       {
         "id": "video-94",
@@ -2741,7 +2933,8 @@ const bundledCollections = [
           "It replaces the GPU workers.",
           "It stores GPU checkpoints automatically."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "SQS can provide durable asynchronous delivery, but the design must still handle duplicate delivery, visibility timeouts, retries, and authoritative database claims. It should not replace the job system of record."
       },
       {
         "id": "video-95",
@@ -2752,7 +2945,8 @@ const bundledCollections = [
           "To avoid worker registration.",
           "To eliminate job attempts."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Duplicate finalization requests must not create conflicting outcomes or duplicate artifacts."
       },
       {
         "id": "video-96",
@@ -2763,7 +2957,8 @@ const bundledCollections = [
           "Multiple Redis queues.",
           "Longer video duration."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Fencing tokens prevent an old worker from committing results after a replacement attempt has started."
       },
       {
         "id": "video-97",
@@ -2774,7 +2969,8 @@ const bundledCollections = [
           "Delete the artifact.",
           "Mark the job cancelled automatically."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "The worker can safely retry completion. The server should recognize duplicate finalization and preserve one consistent result."
       },
       {
         "id": "video-98",
@@ -2785,7 +2981,8 @@ const bundledCollections = [
           "The video duration doubled.",
           "The job was permanently deleted."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "This is the visible signature of logical-job continuity across multiple execution attempts."
       },
       {
         "id": "video-99",
@@ -2796,7 +2993,8 @@ const bundledCollections = [
           "CSS styling and image compression.",
           "User profile management and search."
         ],
-        "answer": 1
+        "answer": 1,
+        "explanation": "Interviewers want to know what happens when GPU capacity is unavailable and how the system resumes work after a worker disappears."
       },
       {
         "id": "video-100",
@@ -2807,7 +3005,8 @@ const bundledCollections = [
           "A durable asynchronous job system uses PostgreSQL as the source of truth, Redis as a readiness index, pull-based GPU workers, lease-based attempts, fencing tokens, checkpoint recovery, and fair scheduling.",
           "The GPU provider owns all job data and recovery."
         ],
-        "answer": 2
+        "answer": 2,
+        "explanation": "This combines the fundamental design decisions into one coherent architecture."
       }
     ]
   }
