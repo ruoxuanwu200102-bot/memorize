@@ -4117,8 +4117,8 @@ const bundledCollections = [
       ]
   },
   {
-    "id": "collection-pasted-text-1",
-    "name": "Pasted text #1",
+    "id": "collection-system-design-mcq",
+    "name": "System Design MCQ",
     "cards": [
       {
         "id": "system-design-1",
