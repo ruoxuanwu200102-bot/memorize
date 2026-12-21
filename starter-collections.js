@@ -1278,10 +1278,10 @@ const bundledCollections = [
         "id": "distributed-7",
         "question": "What is the majority quorum formula?",
         "choices": [
-          "N/2N/2",
-          "N−1N−1",
-          "⌊N/2⌋+1⌊N/2⌋+1",
-          "N×2N×2"
+          "N / 2",
+          "N - 1",
+          "floor(N / 2) + 1",
+          "N * 2"
         ],
         "answer": 2
       },
@@ -1487,10 +1487,10 @@ const bundledCollections = [
         "id": "distributed-26",
         "question": "What is the read/write quorum overlap condition?",
         "choices": [
-          "R+W&lt;NR+W&lt;N",
-          "R+W=NR+W=N",
-          "R+W&gt;NR+W&gt;N",
-          "R−W=NR−W=N"
+          "R + W < N",
+          "R + W = N",
+          "R + W > N",
+          "R - W = N"
         ],
         "answer": 2
       },
@@ -3007,6 +3007,2078 @@ const bundledCollections = [
         ],
         "answer": 2,
         "explanation": "This combines the fundamental design decisions into one coherent architecture."
+      }
+    ]
+  },
+  {
+      "id": "collection-payment-system",
+      "name": "Payment System",
+      "cards": [
+          {
+              "id": "payment-1",
+              "question": "What should you do FIRST when given a payment system design interview question?",
+              "choices": [
+                  "Draw the architecture.",
+                  "Choose PostgreSQL or DynamoDB.",
+                  "Clarify the exact scope and requirements.",
+                  "Design the Kafka pipeline."
+              ],
+              "answer": 2
+          },
+          {
+              "id": "payment-2",
+              "question": "Why shouldn't you immediately apply a generic payment-system template?",
+              "choices": [
+                  "Every payment system uses different programming languages.",
+                  "The prompt may focus on a specific vertical, such as coffee-shop ordering.",
+                  "Payment systems don't need databases.",
+                  "All payment systems are synchronous."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-3",
+              "question": "Which are the three main stages of the coffee-shop payment lifecycle?",
+              "choices": [
+                  "Login → Checkout → Logout.",
+                  "Order → Inventory → Delivery.",
+                  "Hold → Charge → Settlement.",
+                  "Request → Kafka → Redis."
+              ],
+              "answer": 2
+          },
+          {
+              "id": "payment-4",
+              "question": "Which question should you ask during requirement clarification?",
+              "choices": [
+                  "Can we approve partial payments?",
+                  "Can we remove the database?",
+                  "Can we avoid idempotency?",
+                  "Can we skip reconciliation?"
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-5",
+              "question": "Why should you ask how long a hold lasts?",
+              "choices": [
+                  "To determine the database size.",
+                  "To determine when an unused authorization expires.",
+                  "To determine the Kafka retention period.",
+                  "To determine the number of merchants."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-6",
+              "question": "What is the target scale in the Stripe-style payment framing?",
+              "choices": [
+                  "100 TPS.",
+                  "1,000 TPS.",
+                  "10,000 TPS.",
+                  "1 million TPS."
+              ],
+              "answer": 2
+          },
+          {
+              "id": "payment-7",
+              "question": "What is the required consistency model for financial records?",
+              "choices": [
+                  "Eventual consistency.",
+                  "Strong consistency.",
+                  "No consistency.",
+                  "Read-only consistency."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-8",
+              "question": "What does zero data loss mean in this system?",
+              "choices": [
+                  "Every request is cached.",
+                  "Every accepted financial request is durably recorded.",
+                  "Every request is sent to Kafka.",
+                  "Every transaction is stored in Redis."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-9",
+              "question": "Which is an important non-functional requirement?",
+              "choices": [
+                  "Sub-second payment status reads.",
+                  "Unlimited database writes without constraints.",
+                  "No transaction history.",
+                  "No external payment processor."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-10",
+              "question": "What four invariants should guide the design?",
+              "choices": [
+                  "Fast UI, caching, analytics, notifications.",
+                  "No double authorization, no lost money, legal state transitions, reconcilable books.",
+                  "High availability, no database, no queues, no APIs.",
+                  "Authentication, logging, monitoring, caching.Part 2: Architecture (11–20)"
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-11",
+              "question": "What is the main responsibility of the Payment Service?",
+              "choices": [
+                  "Manage inventory.",
+                  "Orchestrate payment requests and lifecycle transitions.",
+                  "Send marketing emails.",
+                  "Manage product images."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-12",
+              "question": "What does the Network Adapter do?",
+              "choices": [
+                  "Communicates with external payment networks and PSPs.",
+                  "Stores merchant passwords.",
+                  "Manages coffee inventory.",
+                  "Generates customer receipts only."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-13",
+              "question": "Which are examples of PSPs?",
+              "choices": [
+                  "Redis, Kafka, PostgreSQL.",
+                  "Stripe, Braintree, Adyen.",
+                  "React, Angular, Vue.",
+                  "Docker, Kubernetes, Terraform."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-14",
+              "question": "What is the responsibility of the Ledger Service?",
+              "choices": [
+                  "Store customer preferences.",
+                  "Maintain immutable financial records.",
+                  "Manage product availability.",
+                  "Generate user sessions."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-15",
+              "question": "What is the purpose of the Wallet Service?",
+              "choices": [
+                  "Hold and manage merchant balances.",
+                  "Store payment network API credentials only.",
+                  "Generate settlement files.",
+                  "Manage Kafka partitions."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-16",
+              "question": "What is the purpose of the Batch Builder?",
+              "choices": [
+                  "Generate settlement batches from captured transactions.",
+                  "Authorize customer cards.",
+                  "Manage customer login.",
+                  "Calculate coffee prices."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-17",
+              "question": "What does the Reconciliation Service do?",
+              "choices": [
+                  "Compares internal financial records with external settlement reports.",
+                  "Sends customer notifications.",
+                  "Creates merchant accounts.",
+                  "Processes product inventory."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-18",
+              "question": "Why do we use Kafka in this architecture?",
+              "choices": [
+                  "To perform synchronous card authorization.",
+                  "To distribute asynchronous events and derived processing.",
+                  "To replace the financial database.",
+                  "To store idempotency keys as the source of truth."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-19",
+              "question": "What is the purpose of an API Gateway?",
+              "choices": [
+                  "Provide an entry point for merchant requests.",
+                  "Store immutable ledger records.",
+                  "Reconcile bank statements.",
+                  "Execute settlement files."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-20",
+              "question": "Which architecture best represents the system?",
+              "choices": [
+                  "Merchant → API Gateway → Payment Service → Network Adapter → Payment Network.",
+                  "Merchant → Redis → Browser → Database.",
+                  "Merchant → Kafka → Email → Payment Network.",
+                  "Merchant → Analytics → Dashboard → PSP.Part 3: Hold, charge and settlement (21–30)"
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-21",
+              "question": "What happens during the hold operation?",
+              "choices": [
+                  "The system permanently transfers money.",
+                  "The PSP authorizes and reserves funds.",
+                  "The transaction is automatically settled.",
+                  "The merchant receives a settlement file."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-22",
+              "question": "What does a successful hold return?",
+              "choices": [
+                  "An invoice only.",
+                  "Approve/decline and a hold_id.",
+                  "A Kafka partition.",
+                  "A database backup."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-23",
+              "question": "What happens during the charge operation?",
+              "choices": [
+                  "The system finalizes the payment using the hold_id.",
+                  "The system creates another authorization without reference to the hold.",
+                  "The system deletes the transaction.",
+                  "The system creates a customer account."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-24",
+              "question": "Why might the final charge amount differ from the hold amount?",
+              "choices": [
+                  "To support tips and partial fills.",
+                  "To avoid using a database.",
+                  "To change the payment network.",
+                  "To eliminate reconciliation."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-25",
+              "question": "What happens when a hold expires without a charge?",
+              "choices": [
+                  "It becomes settled.",
+                  "Its authorization is automatically released.",
+                  "It remains authorized forever.",
+                  "It becomes a duplicate transaction."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-26",
+              "question": "Which state machine is appropriate?",
+              "choices": [
+                  "Created → Deleted → Archived.",
+                  "Pending → Authorized → Captured → Settled.",
+                  "Login → Logout → Expired.",
+                  "Open → Closed → Removed."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-27",
+              "question": "Which two additional terminal states are important?",
+              "choices": [
+                  "Cached and Queued.",
+                  "Expired and Failed.",
+                  "Open and Closed.",
+                  "Pending and Processing."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-28",
+              "question": "What is the difference between captured and settled?",
+              "choices": [
+                  "Captured means payment is finalized; settled means the settlement process is acknowledged and completed.",
+                  "They are exactly the same.",
+                  "Captured means the customer logged in.",
+                  "Settled means the hold expired."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-29",
+              "question": "Why is charge a local state transition in the proposed design?",
+              "choices": [
+                  "It changes authorized to captured without another network authorization call.",
+                  "It requires a second card authorization.",
+                  "It generates a new hold.",
+                  "It deletes the ledger."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-30",
+              "question": "Which operation is asynchronous in the three-step contract?",
+              "choices": [
+                  "Hold.",
+                  "Charge.",
+                  "Batch settlement.",
+                  "All three must be asynchronous.Part 4: Idempotency (31–40)"
+              ],
+              "answer": 2
+          },
+          {
+              "id": "payment-31",
+              "question": "What is idempotency?",
+              "choices": [
+                  "Every request creates a new transaction.",
+                  "Repeating the same request produces the same logical result without duplicating the operation.",
+                  "Every request must use Kafka.",
+                  "Every request must generate a different payment ID."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-32",
+              "question": "Why is idempotency important in payment processing?",
+              "choices": [
+                  "It prevents duplicate charges during retries.",
+                  "It improves UI animations.",
+                  "It eliminates databases.",
+                  "It reduces product inventory."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-33",
+              "question": "Where should idempotency keys be stored?",
+              "choices": [
+                  "Only in browser memory.",
+                  "In a durable database with unique constraints.",
+                  "Only in Kafka.",
+                  "Only in application logs."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-34",
+              "question": "What should happen when the same key and same request are submitted again?",
+              "choices": [
+                  "Create another payment.",
+                  "Return the previously stored response.",
+                  "Delete the original payment.",
+                  "Generate another idempotency key."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-35",
+              "question": "What should happen when the same key is reused with a different request body?",
+              "choices": [
+                  "Accept the request.",
+                  "Return HTTP 422.",
+                  "Automatically settle it.",
+                  "Ignore the request body."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-36",
+              "question": "What does INSERT ... ON CONFLICT DO NOTHING help achieve?",
+              "choices": [
+                  "Prevent duplicate idempotency records.",
+                  "Delete duplicate ledger records.",
+                  "Create multiple holds.",
+                  "Disable database transactions."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-37",
+              "question": "At which boundaries should idempotency be implemented?",
+              "choices": [
+                  "Hold only.",
+                  "Charge only.",
+                  "Batch only.",
+                  "Hold, charge, and batch."
+              ],
+              "answer": 3
+          },
+          {
+              "id": "payment-38",
+              "question": "Why must webhook handlers be idempotent?",
+              "choices": [
+                  "PSPs may retry webhook deliveries.",
+                  "Webhooks never fail.",
+                  "Webhooks only happen once.",
+                  "Webhooks don't contain transaction IDs."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-39",
+              "question": "Why is the database the source of truth for deduplication?",
+              "choices": [
+                  "It supports durable unique constraints and atomic operations.",
+                  "Kafka cannot store events.",
+                  "Redis cannot cache data.",
+                  "The database is always faster than memory."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-40",
+              "question": "What is the practical approach to exactly-once processing?",
+              "choices": [
+                  "Assume messages are delivered once.",
+                  "Use at-least-once delivery with idempotent consumers.",
+                  "Disable retries.",
+                  "Avoid transaction IDs.Part 5: Database and ledger (41–50)"
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-41",
+              "question": "Why choose PostgreSQL for the payment system?",
+              "choices": [
+                  "It provides ACID transactions and flexible relational queries.",
+                  "It doesn't support transactions.",
+                  "It doesn't need indexes.",
+                  "It automatically prevents every external payment failure."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-42",
+              "question": "What is one disadvantage of PostgreSQL sharding?",
+              "choices": [
+                  "It makes operations and cross-shard queries more complicated.",
+                  "It prevents SQL queries.",
+                  "It removes strong consistency.",
+                  "It prevents indexes."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-43",
+              "question": "What is the primary key of the transactions table in the proposed schema?",
+              "choices": [
+                  "merchant_id.",
+                  "transaction_id.",
+                  "network.",
+                  "state."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-44",
+              "question": "Which fields should be stored in the transactions table?",
+              "choices": [
+                  "transaction_id, merchant_id, network, state, amounts, currency and timestamps.",
+                  "Customer favorite color only.",
+                  "Product images only.",
+                  "Kafka logs only."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-45",
+              "question": "Why do we need an index on (state, network, captured_at)?",
+              "choices": [
+                  "To efficiently find captured transactions grouped by network for batch processing.",
+                  "To store customer passwords.",
+                  "To improve image loading.",
+                  "To remove duplicate merchants."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-46",
+              "question": "Why do we need a partial index on hold_expires_at?",
+              "choices": [
+                  "To efficiently find expired authorized holds.",
+                  "To find settled transactions only.",
+                  "To store webhook payloads.",
+                  "To cache merchant profiles."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-47",
+              "question": "What is stored in the idempotency_keys table?",
+              "choices": [
+                  "Key, request hash, transaction ID and stored response.",
+                  "Product descriptions.",
+                  "Customer passwords.",
+                  "Network settlement files only."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-48",
+              "question": "What is double-entry bookkeeping?",
+              "choices": [
+                  "Every financial event creates balanced debit and credit entries.",
+                  "Every transaction is stored twice without accounting rules.",
+                  "Every payment is authorized twice.",
+                  "Every payment uses two PSPs."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-49",
+              "question": "A customer pays $5. Which ledger example is correct?",
+              "choices": [
+                  "Debit user_funds $5; credit merchant_payable $5.",
+                  "Debit merchant_payable $5; credit merchant_payable $5.",
+                  "Debit user_funds $10; credit merchant_payable $5.",
+                  "Credit both accounts $5."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-50",
+              "question": "Why are ledger entries immutable?",
+              "choices": [
+                  "To preserve an auditable financial history.",
+                  "To make transactions impossible to reconcile.",
+                  "To prevent all database reads.",
+                  "To eliminate accounting records.Part 6: Failure handling and resilience (51–60)"
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-51",
+              "question": "What is a circuit breaker?",
+              "choices": [
+                  "A mechanism that stops requests to a known-failing processor.",
+                  "A database backup.",
+                  "A payment authorization.",
+                  "A settlement report."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-52",
+              "question": "What is exponential backoff?",
+              "choices": [
+                  "Increasing retry delays after transient failures.",
+                  "Sending unlimited requests immediately.",
+                  "Deleting failed transactions.",
+                  "Repeating requests every millisecond."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-53",
+              "question": "Why add jitter to exponential backoff?",
+              "choices": [
+                  "To prevent many clients retrying simultaneously.",
+                  "To increase duplicate payments.",
+                  "To reduce database consistency.",
+                  "To eliminate idempotency."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-54",
+              "question": "What is a fallback processor?",
+              "choices": [
+                  "An alternative PSP used when the primary processor is degraded.",
+                  "A replacement for the ledger.",
+                  "A database cache.",
+                  "A notification service."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-55",
+              "question": "What happens if a PSP times out after successfully authorizing a hold?",
+              "choices": [
+                  "Immediately assume the authorization failed.",
+                  "Immediately create another authorization with a new reference.",
+                  "Treat the outcome as unknown and resolve it safely.",
+                  "Delete the payment record."
+              ],
+              "answer": 2
+          },
+          {
+              "id": "payment-56",
+              "question": "Why introduce an UNKNOWN state?",
+              "choices": [
+                  "Because a timeout doesn't prove the network operation failed.",
+                  "Because every payment is unknown.",
+                  "Because Kafka cannot process messages.",
+                  "Because the ledger doesn't support balances."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-57",
+              "question": "How should we resolve an unknown payment outcome?",
+              "choices": [
+                  "Retry using the same deterministic network reference and resolve or reverse the operation if necessary.",
+                  "Create a new payment with a different reference.",
+                  "Delete the original record.",
+                  "Ignore the transaction permanently."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-58",
+              "question": "What is a bulkhead?",
+              "choices": [
+                  "Isolation that prevents one failing network from exhausting shared resources.",
+                  "A database index.",
+                  "A ledger account.",
+                  "A batch file."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-59",
+              "question": "What is a token-bucket rate limiter used for?",
+              "choices": [
+                  "Controlling request rates to downstream networks.",
+                  "Storing payment balances.",
+                  "Creating ledger entries.",
+                  "Generating transaction IDs."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-60",
+              "question": "When should retries generally be performed?",
+              "choices": [
+                  "For all errors without checking.",
+                  "For transient failures when the operation is safely idempotent.",
+                  "Only for successful requests.",
+                  "Never.Part 7: Batch and reconciliation (61–70)"
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-61",
+              "question": "What is the purpose of nightly batch settlement?",
+              "choices": [
+                  "Aggregate captured transactions and submit settlement files.",
+                  "Create new customer accounts.",
+                  "Authorize all customer cards again.",
+                  "Delete expired records."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-62",
+              "question": "How should transactions be grouped?",
+              "choices": [
+                  "By customer favorite color.",
+                  "By downstream payment network.",
+                  "By browser type.",
+                  "By product image."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-63",
+              "question": "What happens at the 10 PM cutoff?",
+              "choices": [
+                  "The system seals and sends prepared settlement batches.",
+                  "All transactions are deleted.",
+                  "Every hold is recreated.",
+                  "Every transaction is automatically failed."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-64",
+              "question": "Which transactions are eligible for settlement?",
+              "choices": [
+                  "state = 'pending'.",
+                  "state = 'authorized'.",
+                  "state = 'captured'.",
+                  "state = 'failed'."
+              ],
+              "answer": 2
+          },
+          {
+              "id": "payment-65",
+              "question": "Why should batch preparation happen incrementally?",
+              "choices": [
+                  "To avoid a massive processing spike at the cutoff.",
+                  "To create duplicate settlement files.",
+                  "To delay every transaction.",
+                  "To avoid database indexes."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-66",
+              "question": "What does FOR UPDATE SKIP LOCKED accomplish?",
+              "choices": [
+                  "Allows workers to claim different available rows without waiting on already locked rows.",
+                  "Deletes locked transactions.",
+                  "Disables database locking.",
+                  "Automatically settles every payment."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-67",
+              "question": "Why generate separate files per payment network?",
+              "choices": [
+                  "Each network is an independent settlement destination and failure domain.",
+                  "All networks require identical files.",
+                  "It eliminates the need for reconciliation.",
+                  "It prevents parallel processing."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-68",
+              "question": "What should a settlement batch record contain?",
+              "choices": [
+                  "Batch ID, state, checksum, row count, total and acknowledgment time.",
+                  "Customer passwords.",
+                  "Product inventory.",
+                  "Browser history."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-69",
+              "question": "Why use a deterministic batch ID and checksum?",
+              "choices": [
+                  "To identify the same batch across retries and verify file integrity.",
+                  "To create a different batch every retry.",
+                  "To eliminate transaction IDs.",
+                  "To avoid acknowledgment checks."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-70",
+              "question": "What happens if the batch acknowledgment is lost?",
+              "choices": [
+                  "Immediately send a completely new batch.",
+                  "Query the network using the batch ID before deciding whether to resend.",
+                  "Mark every transaction as failed.",
+                  "Delete the batch.Part 8: Consistency, concurrency and scaling (71–80)"
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-71",
+              "question": "Why is eventual consistency inappropriate for core financial state?",
+              "choices": [
+                  "It can expose conflicting financial states and balances.",
+                  "It makes the system too fast.",
+                  "It prevents API calls.",
+                  "It eliminates database transactions."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-72",
+              "question": "What does ACID stand for?",
+              "choices": [
+                  "Atomicity, Consistency, Isolation, Durability.",
+                  "Availability, Caching, Indexing, Distribution.",
+                  "Authorization, Capture, Integration, Delivery.",
+                  "Authentication, Consistency, Internet, Database."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-73",
+              "question": "How do we prevent concurrent requests from causing illegal transitions?",
+              "choices": [
+                  "Compare-and-set updates with expected current states.",
+                  "Disable all database indexes.",
+                  "Use random transaction IDs.",
+                  "Store everything in browser memory."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-74",
+              "question": "What does compare-and-set mean?",
+              "choices": [
+                  "Update a row only if its current value matches an expected value.",
+                  "Update every row unconditionally.",
+                  "Compare two payment networks.",
+                  "Delete records after comparing them."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-75",
+              "question": "Why should state changes and ledger entries happen in one database transaction?",
+              "choices": [
+                  "To ensure they commit or roll back together.",
+                  "To increase the chance of partial writes.",
+                  "To avoid ACI",
+                  "To eliminate ledger records."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-76",
+              "question": "What is a good sharding key when merchant statements and reconciliation locality are important?",
+              "choices": [
+                  "merchant_id.",
+                  "Browser ID.",
+                  "Customer color.",
+                  "Random timestamp."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-77",
+              "question": "What is the main advantage of sharding by transaction_id?",
+              "choices": [
+                  "Even write distribution.",
+                  "All merchant statements are automatically local.",
+                  "No indexes are needed.",
+                  "It eliminates cross-shard queries."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-78",
+              "question": "What is the main advantage of sharding by merchant_id?",
+              "choices": [
+                  "Merchant statements and related transactions can remain local.",
+                  "It always creates perfectly even distribution.",
+                  "It eliminates hot merchants.",
+                  "It removes the need for a database."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-79",
+              "question": "How should a hot merchant be handled?",
+              "choices": [
+                  "Split it into sub-shards.",
+                  "Stop processing its payments.",
+                  "Delete its transactions.",
+                  "Move all its payments to Redis."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-80",
+              "question": "What is important in a global payment-system launch?",
+              "choices": [
+                  "Data residency, regional deployment and region-local settlement.",
+                  "One global database with no restrictions.",
+                  "No regional payment processors.",
+                  "No security requirements.Part 9: Advanced interview scenarios (81–90)"
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-81",
+              "question": "If a hold request is placed in Kafka and immediately acknowledged, what does the merchant receive?",
+              "choices": [
+                  "Guaranteed approval.",
+                  "A received/queued acknowledgment, not necessarily approval or decline.",
+                  "A settled payment.",
+                  "A captured transaction."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-82",
+              "question": "Why shouldn't Kafka be on the synchronous hold path?",
+              "choices": [
+                  "Queueing latency could undermine the authorization latency requirement.",
+                  "Kafka cannot store messages.",
+                  "Kafka cannot support consumers.",
+                  "Kafka replaces the PSP."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-83",
+              "question": "What is the transactional Outbox pattern?",
+              "choices": [
+                  "Store the database change and event in the same transaction, then publish the event asynchronously.",
+                  "Publish an event before saving the database record.",
+                  "Store events only in Redis.",
+                  "Delete events after every retry."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-84",
+              "question": "What happens if a batch partially fails?",
+              "choices": [
+                  "Retry the entire batch using a new identity without checking.",
+                  "Track batch state and retry safely using deterministic IDs and deduplication.",
+                  "Delete all captured transactions.",
+                  "Mark every transaction settled."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-85",
+              "question": "What happens if the network receives a settlement file but the acknowledgment is lost?",
+              "choices": [
+                  "Resend a different batch immediately.",
+                  "Query the network by batch ID before resending.",
+                  "Delete the settlement batch.",
+                  "Change every transaction ID."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-86",
+              "question": "What key can help match internal transactions with external settlement records?",
+              "choices": [
+                  "network_ref.",
+                  "Customer name only.",
+                  "Browser session.",
+                  "Product description."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-87",
+              "question": "What should reconciliation detect?",
+              "choices": [
+                  "Missing, duplicate and amount-mismatched transactions.",
+                  "Customer browsing preferences.",
+                  "Inventory shortages only.",
+                  "UI rendering errors."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-88",
+              "question": "Who may produce settlement reports?",
+              "choices": [
+                  "PSPs, acquirers or downstream banking partners, depending on the integration.",
+                  "Only the customer browser.",
+                  "Only Kafka.",
+                  "Only the API Gateway."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-89",
+              "question": "What should happen to reconciliation discrepancies?",
+              "choices": [
+                  "Silently modify the ledger.",
+                  "Send them to a human-reviewed exceptions queue.",
+                  "Delete them.",
+                  "Ignore them permanently."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-90",
+              "question": "Why should reconciliation never silently auto-correct financial discrepancies?",
+              "choices": [
+                  "It could hide real accounting errors and create inaccurate financial records.",
+                  "It increases UI latency.",
+                  "It prevents API authentication.",
+                  "It creates more Kafka partitions.Part 10: Senior-level trade-offs and AI billing (91–100)"
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-91",
+              "question": "Why should tap-to-pay authorization remain synchronous?",
+              "choices": [
+                  "The merchant needs a fast approve/decline response.",
+                  "Settlement must happen immediately.",
+                  "Kafka must approve every card.",
+                  "The database must be eventually consistent."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-92",
+              "question": "Which work can safely be asynchronous?",
+              "choices": [
+                  "The latency-critical authorization response.",
+                  "Derived notifications, analytics and settlement processing.",
+                  "The merchant's required approve/decline response.",
+                  "Every financial state transition."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-93",
+              "question": "What is one key difference between a generic payment system and the coffee-shop variant?",
+              "choices": [
+                  "The coffee-shop variant explicitly models a hold followed by a separate charge.",
+                  "The generic system never needs idempotency.",
+                  "The coffee-shop system doesn't need a ledger.",
+                  "The generic system cannot use PSPs."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-94",
+              "question": "Which metrics should you monitor?",
+              "choices": [
+                  "Authorization p99 latency, UNKNOWN-state count, reconciliation mismatch rate and batch acknowledgment lag.",
+                  "Website color, logo size and font.",
+                  "Customer profile pictures.",
+                  "Browser themes only."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-95",
+              "question": "Why monitor authorization p99 latency?",
+              "choices": [
+                  "It measures high-percentile response delays affecting the merchant experience.",
+                  "It measures database storage capacity.",
+                  "It measures the number of ledger accounts.",
+                  "It measures settlement file size only."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-96",
+              "question": "Why monitor UNKNOWN-state count?",
+              "choices": [
+                  "A growing count may indicate unresolved payment outcomes or processor issues.",
+                  "It measures customer satisfaction.",
+                  "It measures inventory.",
+                  "It measures the number of API endpoints."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-97",
+              "question": "What is the main reason to choose PostgreSQL over DynamoDB in this design?",
+              "choices": [
+                  "Multi-row ACID transactions and flexible reconciliation queries.",
+                  "PostgreSQL has no operational overhead.",
+                  "DynamoDB cannot scale.",
+                  "PostgreSQL eliminates network failures."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-98",
+              "question": "How does hold → charge apply to metered AI inference billing?",
+              "choices": [
+                  "Reserve estimated credits, then charge for actual usage.",
+                  "Charge unlimited credits before inference.",
+                  "Never measure token usage.",
+                  "Settle every token individually through a separate card authorization."
+              ],
+              "answer": 0
+          },
+          {
+              "id": "payment-99",
+              "question": "What happens if estimated AI inference usage is 1,000 credits but actual usage is 700 credits?",
+              "choices": [
+                  "Charge 1,000 and ignore the difference.",
+                  "Capture 700 and release the unused 300-credit reservation.",
+                  "Charge 1,300.",
+                  "Keep the entire reservation permanently."
+              ],
+              "answer": 1
+          },
+          {
+              "id": "payment-100",
+              "question": "What is the most important way to deliver a strong payment-system design interview answer?",
+              "choices": [
+                  "List as many technologies as possible.",
+                  "Memorize component names without explaining them.",
+                  "State correctness invariants, explain failure modes and defend architectural trade-offs.",
+                  "Avoid discussing database schemas."
+              ],
+              "answer": 2
+          }
+      ]
+  },
+  {
+    "id": "collection-pasted-text-1",
+    "name": "Pasted text #1",
+    "cards": [
+      {
+        "id": "system-design-1",
+        "question": "What are the two types of connections used by traditional FTP?",
+        "choices": [
+          "One connection for commands and data",
+          "One connection for authentication and encryption",
+          "One connection for upload and another for download",
+          "One connection for each file only"
+        ],
+        "answer": 0,
+        "explanation": "FTP uses a control connection for commands and a separate data connection for file transfers."
+      },
+      {
+        "id": "system-design-2",
+        "question": "What is the primary difference between active and passive FTP?",
+        "choices": [
+          "Active uses encryption; passive does not",
+          "The side that initiates the data connection differs",
+          "Passive FTP supports uploads only",
+          "Active FTP uses UDP"
+        ],
+        "answer": 1,
+        "explanation": "In active mode, the server initiates the data connection to the client. In passive mode, the client initiates both connections, making it more firewall-friendly."
+      },
+      {
+        "id": "system-design-3",
+        "question": "Why is traditional FTP considered insecure?",
+        "choices": [
+          "It uses UDP",
+          "It cannot transfer large files",
+          "Credentials and data are transmitted without encryption by default",
+          "It does not support authentication"
+        ],
+        "answer": 2,
+        "explanation": "Traditional FTP sends credentials and file contents in plaintext. Use secure alternatives when confidentiality is required."
+      },
+      {
+        "id": "system-design-4",
+        "question": "Which protocol transfers files securely over SSH?",
+        "choices": [
+          "FTPS",
+          "SFTP",
+          "TFTP",
+          "SMTP"
+        ],
+        "answer": 1,
+        "explanation": "SFTP stands for SSH File Transfer Protocol. It is different from FTPS, which secures FTP using TLS."
+      },
+      {
+        "id": "system-design-5",
+        "question": "A company needs to transfer large files reliably to a partner. Which design is most appropriate?",
+        "choices": [
+          "Assume every FTP upload succeeded if the connection opened",
+          "Use temporary filenames, verify file integrity, and publish only completed files",
+          "Delete the source file before starting transfer",
+          "Retry uploads without checking whether the previous upload completed"
+        ],
+        "answer": 1,
+        "explanation": "A robust transfer workflow uses temporary filenames, completion checks, checksums, and atomic publication where supported. Retries should avoid exposing partial files."
+      },
+      {
+        "id": "system-design-6",
+        "question": "What is the primary responsibility of SMTP?",
+        "choices": [
+          "Retrieving emails from a mailbox",
+          "Sending and relaying emails",
+          "Storing email attachments permanently",
+          "Encrypting email databases"
+        ],
+        "answer": 1,
+        "explanation": "SMTP is primarily used for sending email between clients and mail servers and between mail servers."
+      },
+      {
+        "id": "system-design-7",
+        "question": "A mail server cannot deliver an email because the recipient's server is temporarily unavailable. What should happen?",
+        "choices": [
+          "Immediately delete the email",
+          "Retry delivery using a retry policy",
+          "Mark the email as permanently delivered",
+          "Send the email to every available mail server"
+        ],
+        "answer": 1,
+        "explanation": "SMTP supports temporary delivery failures. The sending server can queue the email and retry later."
+      },
+      {
+        "id": "system-design-8",
+        "question": "Which protocol is commonly used by email clients to retrieve emails from a mail server?",
+        "choices": [
+          "SMTP",
+          "FTP",
+          "IMAP",
+          "DNS"
+        ],
+        "answer": 2,
+        "explanation": "IMAP allows clients to access and synchronize messages stored on a mail server. POP3 is another email retrieval protocol."
+      },
+      {
+        "id": "system-design-9",
+        "question": "What is the purpose of an SMTP relay?",
+        "choices": [
+          "To compress email attachments",
+          "To forward emails toward their destination mail server",
+          "To store passwords",
+          "To generate email templates"
+        ],
+        "answer": 1,
+        "explanation": "An SMTP relay forwards outgoing email to another mail server, helping route messages across domains and systems."
+      },
+      {
+        "id": "system-design-10",
+        "question": "An application sends an email request but times out before receiving the SMTP response. What is the main concern when retrying?",
+        "choices": [
+          "The email will always be corrupted",
+          "The email may have already been accepted, resulting in a duplicate",
+          "SMTP cannot retry",
+          "The recipient's mailbox will be deleted"
+        ],
+        "answer": 1,
+        "explanation": "A timeout does not prove that delivery or acceptance failed. The server may have accepted the message before the response was lost. Application-level deduplication and tracking can help reduce duplicate emails."
+      },
+      {
+        "id": "system-design-11",
+        "question": "What is polling in a REST-based architecture?",
+        "choices": [
+          "The server continuously pushes data to clients",
+          "The client periodically requests the server for updates",
+          "The database sends updates directly to the browser",
+          "The server creates a permanent TCP connection"
+        ],
+        "answer": 1,
+        "explanation": "Polling means the client periodically sends HTTP requests to check whether new information is available."
+      },
+      {
+        "id": "system-design-12",
+        "question": "What is the main disadvantage of frequent polling?",
+        "choices": [
+          "It prevents database writes",
+          "It increases unnecessary network requests and server load",
+          "It disables HTTP caching",
+          "It guarantees stale data"
+        ],
+        "answer": 1,
+        "explanation": "Frequent polling can generate many requests even when no new data exists."
+      },
+      {
+        "id": "system-design-13",
+        "question": "What is long polling?",
+        "choices": [
+          "The client sends requests every millisecond",
+          "The server holds a request open until data becomes available or a timeout occurs",
+          "The client permanently disconnects",
+          "The server stores every HTTP request forever"
+        ],
+        "answer": 1,
+        "explanation": "With long polling, the server delays its response until an update is available or a timeout occurs. The client then issues another request."
+      },
+      {
+        "id": "system-design-14",
+        "question": "A client polls an API every second, but updates occur only once every five minutes. What is the best improvement?",
+        "choices": [
+          "Poll every 100 milliseconds",
+          "Increase the polling interval or use long polling",
+          "Send duplicate requests",
+          "Disable server-side caching"
+        ],
+        "answer": 1,
+        "explanation": "Adaptive polling or long polling can reduce unnecessary traffic while keeping update latency reasonable."
+      },
+      {
+        "id": "system-design-15",
+        "question": "What is exponential backoff?",
+        "choices": [
+          "Increasing the retry delay after repeated failures",
+          "Decreasing the retry delay after repeated failures",
+          "Sending all retries simultaneously",
+          "Permanently stopping requests after one failure"
+        ],
+        "answer": 0,
+        "explanation": "Exponential backoff increases the waiting time between retries, reducing pressure on an overloaded service. Jitter helps avoid synchronized retries."
+      },
+      {
+        "id": "system-design-16",
+        "question": "Why should polling APIs support pagination or cursors?",
+        "choices": [
+          "To encrypt the response",
+          "To avoid repeatedly downloading the entire dataset",
+          "To prevent HTTP requests",
+          "To eliminate database transactions"
+        ],
+        "answer": 1,
+        "explanation": "Cursor-based polling lets clients request changes after their last successfully processed position."
+      },
+      {
+        "id": "system-design-17",
+        "question": "A client polls an endpoint and receives the same records repeatedly. What can help?",
+        "choices": [
+          "Remove all identifiers",
+          "Use a cursor or last-seen timestamp",
+          "Increase the response size",
+          "Disable authentication"
+        ],
+        "answer": 1,
+        "explanation": "A cursor or last-seen position allows the client to retrieve only records newer than its previous checkpoint."
+      },
+      {
+        "id": "system-design-18",
+        "question": "What is a major risk of using timestamps alone as polling cursors?",
+        "choices": [
+          "Timestamps cannot be stored in databases",
+          "Multiple records may share the same timestamp",
+          "Timestamps always move backward",
+          "HTTP does not support timestamps"
+        ],
+        "answer": 1,
+        "explanation": "Records may have identical timestamps, and clock precision or clock skew can cause missed updates. A composite cursor, such as (timestamp, ID), is safer."
+      },
+      {
+        "id": "system-design-19",
+        "question": "A polling service has 10,000 clients polling every second. What is a good architectural improvement?",
+        "choices": [
+          "Increase polling frequency",
+          "Introduce jitter, adaptive intervals, caching, or push-based updates",
+          "Make every client poll the database directly",
+          "Disable rate limiting"
+        ],
+        "answer": 1,
+        "explanation": "Jitter spreads requests over time, while adaptive polling and push-based approaches can reduce unnecessary load."
+      },
+      {
+        "id": "system-design-20",
+        "question": "What HTTP response is commonly used when a conditional request detects that a resource has not changed?",
+        "choices": [
+          "200",
+          "201",
+          "304",
+          "500"
+        ],
+        "answer": 2,
+        "explanation": "HTTP 304 Not Modified can be returned when a conditional GET using validators such as ETag or Last-Modified determines that the resource has not changed."
+      },
+      {
+        "id": "system-design-21",
+        "question": "What is the primary advantage of gRPC over traditional REST in many service-to-service use cases?",
+        "choices": [
+          "It eliminates network failures",
+          "It provides strongly typed contracts and efficient binary serialization",
+          "It does not require networking",
+          "It guarantees exactly-once delivery"
+        ],
+        "answer": 1,
+        "explanation": "gRPC commonly uses Protocol Buffers and HTTP/2, providing compact messages and generated client/server interfaces."
+      },
+      {
+        "id": "system-design-22",
+        "question": "What serialization format is commonly used by gRPC?",
+        "choices": [
+          "XML",
+          "Protocol Buffers",
+          "CSV",
+          "HTML"
+        ],
+        "answer": 1,
+        "explanation": "Protocol Buffers provide a compact binary serialization format and a schema-based contract."
+      },
+      {
+        "id": "system-design-23",
+        "question": "Which transport protocol does standard gRPC commonly use?",
+        "choices": [
+          "HTTP/1.0",
+          "HTTP/2",
+          "FTP",
+          "SMTP"
+        ],
+        "answer": 1,
+        "explanation": "Standard gRPC uses HTTP/2, which supports multiplexed streams and efficient communication."
+      },
+      {
+        "id": "system-design-24",
+        "question": "A gRPC client sends a request, but the server takes too long to respond. Which mechanism helps prevent the client from waiting indefinitely?",
+        "choices": [
+          "Deadline",
+          "DNS",
+          "FTP passive mode",
+          "Database indexing"
+        ],
+        "answer": 0,
+        "explanation": "Deadlines specify how long a client is willing to wait for an RPC. They help prevent requests from consuming resources indefinitely."
+      },
+      {
+        "id": "system-design-25",
+        "question": "A service performs a payment operation through gRPC. The client times out and retries. What is the most important design consideration?",
+        "choices": [
+          "Always execute the payment again",
+          "Use an idempotency key to prevent duplicate payment effects",
+          "Disable all retries permanently",
+          "Increase the RPC message size"
+        ],
+        "answer": 1,
+        "explanation": "A timeout does not prove the operation failed. Idempotency keys allow the server to recognize repeated requests and avoid duplicate business operations."
+      },
+      {
+        "id": "system-design-26",
+        "question": "What does preemption mean in scheduling?",
+        "choices": [
+          "A task can never be interrupted",
+          "A running task can be interrupted so another task can use resources",
+          "All tasks execute simultaneously",
+          "A task is permanently deleted"
+        ],
+        "answer": 1,
+        "explanation": "Preemption allows a scheduler to interrupt a running task and allocate resources to another task, often one with higher priority."
+      },
+      {
+        "id": "system-design-27",
+        "question": "A high-priority task arrives while a low-priority task is running. What may a preemptive scheduler do?",
+        "choices": [
+          "Ignore the high-priority task",
+          "Interrupt the low-priority task and schedule the high-priority task",
+          "Delete both tasks",
+          "Restart the entire cluster"
+        ],
+        "answer": 1,
+        "explanation": "Preemptive scheduling allows higher-priority work to take resources from lower-priority work."
+      },
+      {
+        "id": "system-design-28",
+        "question": "What is a major risk of aggressive preemption?",
+        "choices": [
+          "Increased starvation of low-priority tasks",
+          "Elimination of scheduling overhead",
+          "Guaranteed FIFO ordering",
+          "Elimination of resource contention"
+        ],
+        "answer": 0,
+        "explanation": "Low-priority jobs may repeatedly lose resources and never make progress. Aging or minimum resource guarantees can help."
+      },
+      {
+        "id": "system-design-29",
+        "question": "What is graceful preemption in a distributed job-processing system?",
+        "choices": [
+          "Immediately killing a worker without notification",
+          "Giving a worker time to finish safely or checkpoint before releasing resources",
+          "Deleting the job database",
+          "Ignoring cancellation requests"
+        ],
+        "answer": 1,
+        "explanation": "Graceful preemption gives running work an opportunity to save progress, release resources, and avoid inconsistent state."
+      },
+      {
+        "id": "system-design-30",
+        "question": "A long-running batch job is frequently preempted. What is the best design?",
+        "choices": [
+          "Keep all progress only in worker memory",
+          "Implement checkpointing and resumable execution",
+          "Disable all job retries",
+          "Restart from the beginning every time"
+        ],
+        "answer": 1,
+        "explanation": "Checkpointing allows interrupted jobs to resume from previously saved progress instead of restarting entirely."
+      },
+      {
+        "id": "system-design-31",
+        "question": "What does TTL represent in a distributed system?",
+        "choices": [
+          "Time To Lock",
+          "Time To Live",
+          "Transaction Transfer Limit",
+          "Total Task Load"
+        ],
+        "answer": 1,
+        "explanation": "TTL defines how long a resource, record, cache entry, or lease remains valid."
+      },
+      {
+        "id": "system-design-32",
+        "question": "A cached value has a TTL of 60 seconds. What should happen after expiration?",
+        "choices": [
+          "It must remain valid forever",
+          "It should be treated as expired and refreshed or removed according to the cache policy",
+          "The entire database must restart",
+          "All other cache entries must be deleted"
+        ],
+        "answer": 1,
+        "explanation": "Expired cache entries should no longer be treated as valid. Physical deletion may happen later depending on the cache implementation."
+      },
+      {
+        "id": "system-design-33",
+        "question": "What is a common problem when many cache entries expire simultaneously?",
+        "choices": [
+          "Cache stampede",
+          "Deadlock elimination",
+          "Network partition prevention",
+          "Automatic database replication"
+        ],
+        "answer": 0,
+        "explanation": "A large number of simultaneous expirations can trigger many requests to the underlying database. TTL jitter and request coalescing can help."
+      },
+      {
+        "id": "system-design-34",
+        "question": "Why is TTL commonly used for distributed locks or leases?",
+        "choices": [
+          "To ensure ownership lasts forever",
+          "To allow abandoned ownership to expire after a worker crashes",
+          "To disable concurrency",
+          "To guarantee exactly-once processing"
+        ],
+        "answer": 1,
+        "explanation": "TTL-based expiration allows a resource to become available again when its owner stops renewing the lease. Fencing tokens may also be needed to prevent stale owners from acting."
+      },
+      {
+        "id": "system-design-35",
+        "question": "A worker acquires a lease with a 30-second TTL but pauses for 45 seconds. Another worker acquires the lease. What is the primary concern?",
+        "choices": [
+          "The first worker may resume and still act as if it owns the resource",
+          "The database automatically deletes both workers",
+          "The lease becomes permanent",
+          "The network switches to UDP"
+        ],
+        "answer": 0,
+        "explanation": "The original worker may be stale after its lease expires. Fencing tokens can help downstream systems reject operations from an older lease holder."
+      },
+      {
+        "id": "system-design-36",
+        "question": "What problem does the Transactional Outbox pattern solve?",
+        "choices": [
+          "Database normalization",
+          "Ensuring database changes and event records are committed atomically",
+          "Eliminating all network latency",
+          "Replacing the database with a message broker"
+        ],
+        "answer": 1,
+        "explanation": "The application writes its business data and an outbox event in the same database transaction. This prevents the business update from committing without its corresponding event record."
+      },
+      {
+        "id": "system-design-37",
+        "question": "Why is directly publishing a message to Kafka inside a database transaction problematic?",
+        "choices": [
+          "Kafka cannot store messages",
+          "The database and Kafka do not normally share one atomic transaction",
+          "Kafka does not support networking",
+          "Database transactions cannot contain INSERT statements"
+        ],
+        "answer": 1,
+        "explanation": "A database transaction can commit while message publication fails, or publication can succeed while the database transaction rolls back. The outbox pattern avoids this dual-write problem."
+      },
+      {
+        "id": "system-design-38",
+        "question": "Where should the outbox record be written?",
+        "choices": [
+          "Only in the message broker",
+          "In the same database transaction as the business update",
+          "In an unrelated cache",
+          "Only in application memory"
+        ],
+        "answer": 1,
+        "explanation": "The business update and outbox event must be committed atomically in the same transactional database."
+      },
+      {
+        "id": "system-design-39",
+        "question": "What happens if an outbox publisher crashes after publishing an event but before marking it as processed?",
+        "choices": [
+          "The event is guaranteed never to be published again",
+          "The event may be published again after recovery",
+          "The database transaction automatically rolls back",
+          "The message broker deletes all events"
+        ],
+        "answer": 1,
+        "explanation": "The publisher may retry the event because it does not know whether the previous publication succeeded. Consumers should therefore be idempotent."
+      },
+      {
+        "id": "system-design-40",
+        "question": "What delivery guarantee is commonly associated with a Transactional Outbox implementation?",
+        "choices": [
+          "Exactly-once delivery across all systems",
+          "At-least-once publication, with duplicate handling",
+          "At-most-once delivery in all failure cases",
+          "No delivery guarantee"
+        ],
+        "answer": 1,
+        "explanation": "Outbox publishers commonly retry until publication succeeds. Duplicate events are possible, so consumer-side idempotency is important."
+      },
+      {
+        "id": "system-design-41",
+        "question": "What is the purpose of an outbox event ID?",
+        "choices": [
+          "To increase database size",
+          "To uniquely identify an event and support deduplication",
+          "To encrypt the database",
+          "To replace the transaction ID"
+        ],
+        "answer": 1,
+        "explanation": "A stable event ID lets consumers identify repeated deliveries and avoid processing the same logical event multiple times."
+      },
+      {
+        "id": "system-design-42",
+        "question": "What is Change Data Capture (CDC) in an Outbox architecture?",
+        "choices": [
+          "Manually polling every application server",
+          "Reading database change logs to detect newly committed outbox records",
+          "Deleting old database rows",
+          "Encrypting database records"
+        ],
+        "answer": 1,
+        "explanation": "CDC reads database transaction logs, such as a write-ahead log, to identify committed changes and forward outbox events."
+      },
+      {
+        "id": "system-design-43",
+        "question": "What is a major advantage of CDC over application-level outbox polling?",
+        "choices": [
+          "CDC never needs operational monitoring",
+          "CDC can capture committed changes without repeatedly querying the outbox table",
+          "CDC eliminates the need for consumers",
+          "CDC guarantees exactly-once business processing"
+        ],
+        "answer": 1,
+        "explanation": "CDC can efficiently stream committed database changes. It still requires careful offset management, recovery, and duplicate handling."
+      },
+      {
+        "id": "system-design-44",
+        "question": "An outbox table is growing continuously. What should the system do?",
+        "choices": [
+          "Never delete records",
+          "Implement retention and cleanup after successful publication and required recovery windows",
+          "Delete the entire database",
+          "Stop publishing new events"
+        ],
+        "answer": 1,
+        "explanation": "Published records can be archived or removed according to retention requirements. Cleanup must not remove records needed for recovery or auditing."
+      },
+      {
+        "id": "system-design-45",
+        "question": "Two publisher workers attempt to process the same outbox event. What is a common solution?",
+        "choices": [
+          "Allow both to publish without coordination",
+          "Use row-level locking, such as SELECT FOR UPDATE SKIP LOCKED, or an equivalent claiming mechanism",
+          "Disable transactions",
+          "Delete the outbox table"
+        ],
+        "answer": 1,
+        "explanation": "Database-level claiming or locking prevents multiple workers from simultaneously claiming the same row in common polling implementations."
+      },
+      {
+        "id": "system-design-46",
+        "question": "What is the main purpose of an outbox event's aggregate ID?",
+        "choices": [
+          "Identify the business entity or aggregate associated with the event",
+          "Identify the database password",
+          "Identify the network port",
+          "Store the message broker address"
+        ],
+        "answer": 0,
+        "explanation": "Aggregate IDs associate events with a business entity, such as an order or customer, and can help implement per-aggregate ordering."
+      },
+      {
+        "id": "system-design-47",
+        "question": "Why might event ordering matter in a Transactional Outbox system?",
+        "choices": [
+          "All events must be alphabetically sorted",
+          "Consumers may need to process business changes in the correct sequence",
+          "Events cannot contain timestamps",
+          "Ordering prevents network failures"
+        ],
+        "answer": 1,
+        "explanation": "For example, OrderCreated should generally be processed before OrderShipped. Per-aggregate sequence numbers and partitioning can help preserve ordering."
+      },
+      {
+        "id": "system-design-48",
+        "question": "A consumer processes an event successfully but crashes before acknowledging it. What may happen?",
+        "choices": [
+          "The event may be delivered again",
+          "The event is permanently deleted",
+          "The producer database rolls back",
+          "All consumers stop permanently"
+        ],
+        "answer": 0,
+        "explanation": "The broker may redeliver an unacknowledged message. Consumers should use idempotency or an inbox/deduplication table."
+      },
+      {
+        "id": "system-design-49",
+        "question": "What is the Inbox pattern?",
+        "choices": [
+          "A place to store email messages",
+          "A consumer-side mechanism for recording processed message IDs and preventing duplicate effects",
+          "A replacement for database transactions",
+          "A Kafka partitioning strategy"
+        ],
+        "answer": 1,
+        "explanation": "An inbox table can record message IDs in the same transaction as consumer-side business changes, preventing duplicate effects when messages are redelivered."
+      },
+      {
+        "id": "system-design-50",
+        "question": "A system needs to guarantee that an order update and an event are not separated by a crash. Which design is most appropriate?",
+        "choices": [
+          "Update the order and publish directly to Kafka without coordination",
+          "Write the order update and outbox record in one database transaction, then publish asynchronously",
+          "Write the order to a cache and publish after a random delay",
+          "Publish the event before validating the order"
+        ],
+        "answer": 1,
+        "explanation": "The transactional outbox ensures that the business change and event record are committed together. Asynchronous publication handles the separate messaging system afterward."
+      },
+      {
+        "id": "system-design-51",
+        "question": "What is a lease in a distributed system?",
+        "choices": [
+          "Permanent ownership of a resource",
+          "Time-limited ownership of a resource",
+          "A database backup",
+          "A message serialization format"
+        ],
+        "answer": 1,
+        "explanation": "A lease grants temporary ownership of a resource. The owner must renew it before expiration to maintain ownership."
+      },
+      {
+        "id": "system-design-52",
+        "question": "Why are leases useful in distributed job scheduling?",
+        "choices": [
+          "They eliminate all worker failures",
+          "They allow abandoned jobs to become available after a worker crashes",
+          "They eliminate the need for databases",
+          "They guarantee exactly-once execution"
+        ],
+        "answer": 1,
+        "explanation": "A lease expires if a worker crashes and cannot renew it, allowing another worker to take over the job."
+      },
+      {
+        "id": "system-design-53",
+        "question": "Worker A acquires a 30-second lease. It crashes. What should happen?",
+        "choices": [
+          "The lease should remain valid forever",
+          "The lease should expire, allowing another worker to acquire the job",
+          "The job must be deleted",
+          "All workers must shut down"
+        ],
+        "answer": 1,
+        "explanation": "Lease expiration enables recovery from worker failures without requiring manual intervention."
+      },
+      {
+        "id": "system-design-54",
+        "question": "What is lease renewal?",
+        "choices": [
+          "Permanently extending all leases",
+          "Updating the lease expiration while the worker still owns it",
+          "Deleting the job",
+          "Publishing the job to Kafka"
+        ],
+        "answer": 1,
+        "explanation": "A worker periodically renews its lease to indicate that it is still alive and actively processing the job."
+      },
+      {
+        "id": "system-design-55",
+        "question": "What is the split-brain risk in lease-based scheduling?",
+        "choices": [
+          "Multiple workers believe they own the same resource",
+          "A worker cannot access DNS",
+          "A database has too many indexes",
+          "A message has an invalid format"
+        ],
+        "answer": 0,
+        "explanation": "Network delays, pauses, and lease expiration can cause an old worker and a new worker to both believe they have ownership."
+      },
+      {
+        "id": "system-design-56",
+        "question": "What is a fencing token?",
+        "choices": [
+          "A random password",
+          "A monotonically increasing number associated with each new lease acquisition",
+          "A database connection string",
+          "A worker hostname"
+        ],
+        "answer": 1,
+        "explanation": "A fencing token helps downstream systems reject operations from stale lease holders. Each new lease holder receives a higher token."
+      },
+      {
+        "id": "system-design-57",
+        "question": "Worker A acquires fencing token 10. Its lease expires. Worker B acquires token 11. Worker A resumes. What should the storage system do?",
+        "choices": [
+          "Accept all operations from A",
+          "Reject operations carrying token 10 after token 11 has been accepted",
+          "Delete B",
+          "Reset the token to zero"
+        ],
+        "answer": 1,
+        "explanation": "Fencing tokens protect against stale owners. The resource must validate the token rather than trusting the worker's local lease state."
+      },
+      {
+        "id": "system-design-58",
+        "question": "Why should a lease duration not be too short?",
+        "choices": [
+          "It increases the risk of unnecessary expiration during temporary delays",
+          "It prevents all worker failures",
+          "It eliminates database writes",
+          "It guarantees FIFO scheduling"
+        ],
+        "answer": 0,
+        "explanation": "Very short leases can expire because of transient network delays, pauses, or scheduling delays, causing unnecessary job reassignment."
+      },
+      {
+        "id": "system-design-59",
+        "question": "Why should a lease duration not be too long?",
+        "choices": [
+          "It can delay recovery after a worker crashes",
+          "It makes all tasks execute faster",
+          "It prevents duplicate messages",
+          "It eliminates the need for renewal"
+        ],
+        "answer": 0,
+        "explanation": "A long lease may leave a failed worker's job unavailable for an unnecessarily long period."
+      },
+      {
+        "id": "system-design-60",
+        "question": "What is a common way to atomically claim a job in a relational database?",
+        "choices": [
+          "Read the job and update it later without a transaction",
+          "Use an atomic conditional update or row-level locking",
+          "Store ownership only in local memory",
+          "Use an HTTP GET request"
+        ],
+        "answer": 1,
+        "explanation": "Atomic claiming prevents concurrent workers from successfully acquiring the same job under normal transactional conditions."
+      },
+      {
+        "id": "system-design-61",
+        "question": "What should happen if a worker finishes a job after its lease has expired?",
+        "choices": [
+          "It should always overwrite the result",
+          "The system should verify ownership or fencing token before accepting completion",
+          "It should delete all other jobs",
+          "It should extend the lease automatically"
+        ],
+        "answer": 1,
+        "explanation": "A stale worker must not overwrite results produced by the current lease holder. Ownership validation and fencing help prevent this."
+      },
+      {
+        "id": "system-design-62",
+        "question": "Why is a heartbeat used in lease-based scheduling?",
+        "choices": [
+          "To increase job payload size",
+          "To indicate that the worker is alive and renew its lease",
+          "To delete completed tasks",
+          "To encrypt all messages"
+        ],
+        "answer": 1,
+        "explanation": "Heartbeats allow the scheduler to track worker health and renew ownership while work is active."
+      },
+      {
+        "id": "system-design-63",
+        "question": "A worker repeatedly crashes after claiming jobs. What scheduling mechanism helps prevent endless immediate reassignment?",
+        "choices": [
+          "Retry backoff",
+          "Disabling all leases",
+          "Increasing message size",
+          "Removing job identifiers"
+        ],
+        "answer": 0,
+        "explanation": "Backoff delays retries and prevents repeated failures from creating excessive scheduling and infrastructure load."
+      },
+      {
+        "id": "system-design-64",
+        "question": "What is the difference between a lease and a distributed lock?",
+        "choices": [
+          "A lease is time-bounded, while a traditional lock may remain held until explicitly released",
+          "They are always identical",
+          "A lease can only be used for email",
+          "A lock always expires automatically"
+        ],
+        "answer": 0,
+        "explanation": "A lease has a defined expiration and typically requires renewal. Distributed locks may also use leases, but not all lock mechanisms have automatic expiration."
+      },
+      {
+        "id": "system-design-65",
+        "question": "A job scheduler must ensure that a stale worker cannot overwrite newer results. Which combination is most appropriate?",
+        "choices": [
+          "Random delays only",
+          "Lease expiration plus monotonically increasing fencing tokens validated by the resource",
+          "Local worker memory",
+          "Longer HTTP timeouts"
+        ],
+        "answer": 1,
+        "explanation": "Leases help recover ownership after failures, while fencing tokens protect the resource against stale workers that continue running after losing their lease."
+      },
+      {
+        "id": "system-design-66",
+        "question": "What is checkpointing in a durable object or stateful workflow?",
+        "choices": [
+          "Permanently deleting application state",
+          "Saving the current state so execution can recover later",
+          "Disabling all database writes",
+          "Replacing state with random values"
+        ],
+        "answer": 1,
+        "explanation": "Checkpointing persists execution state so a process or object can recover after a crash or restart."
+      },
+      {
+        "id": "system-design-67",
+        "question": "Why is checkpointing useful for long-running workflows?",
+        "choices": [
+          "It eliminates all processing",
+          "It avoids restarting work from the beginning after failures",
+          "It guarantees zero latency",
+          "It removes the need for durable storage"
+        ],
+        "answer": 1,
+        "explanation": "A checkpoint stores progress, allowing a workflow to resume from a known state."
+      },
+      {
+        "id": "system-design-68",
+        "question": "What is a potential disadvantage of checkpointing too frequently?",
+        "choices": [
+          "Increased storage and I/O overhead",
+          "Guaranteed data loss",
+          "Elimination of recovery",
+          "Reduced state durability"
+        ],
+        "answer": 0,
+        "explanation": "Frequent checkpoints increase persistence overhead. The checkpoint interval should balance recovery cost against storage and performance costs."
+      },
+      {
+        "id": "system-design-69",
+        "question": "A durable object crashes after processing several operations but before its latest checkpoint. What may happen?",
+        "choices": [
+          "It resumes exactly at the last uncommitted instruction automatically",
+          "It may need to replay operations since the last checkpoint",
+          "All previous checkpoints are deleted",
+          "The object becomes permanently unavailable"
+        ],
+        "answer": 1,
+        "explanation": "Recovery commonly loads the latest checkpoint and replays subsequent durable operations from a log or event history."
+      },
+      {
+        "id": "system-design-70",
+        "question": "What is the primary purpose of combining snapshots with an operation log?",
+        "choices": [
+          "To avoid storing state",
+          "To recover from a snapshot and replay subsequent operations",
+          "To eliminate transaction ordering",
+          "To make all operations stateless"
+        ],
+        "answer": 1,
+        "explanation": "Snapshots reduce the amount of history that must be replayed. The operation log preserves changes made after the snapshot."
+      },
+      {
+        "id": "system-design-71",
+        "question": "What does CAP theorem state?",
+        "choices": [
+          "A distributed system can always guarantee consistency, availability, and partition tolerance simultaneously",
+          "During a network partition, a distributed system must trade off between consistency and availability",
+          "Availability is never important",
+          "Consistency is always impossible"
+        ],
+        "answer": 1,
+        "explanation": "CAP describes the trade-off during a network partition. A distributed system cannot guarantee both strong consistency and full availability for every request during the partition."
+      },
+      {
+        "id": "system-design-72",
+        "question": "A banking system must not show an incorrect account balance when two regions become disconnected. Which choice is generally appropriate?",
+        "choices": [
+          "Prefer consistency over availability for affected operations",
+          "Always accept writes independently in both regions",
+          "Ignore network partitions",
+          "Return random balances"
+        ],
+        "answer": 0,
+        "explanation": "For operations requiring strongly consistent balances, rejecting or delaying some requests during a partition can prevent conflicting updates."
+      },
+      {
+        "id": "system-design-73",
+        "question": "A social media application allows users to see slightly outdated like counts during a network partition. Which design preference does this represent?",
+        "choices": [
+          "CP",
+          "AP",
+          "Neither",
+          "A system without replication"
+        ],
+        "answer": 1,
+        "explanation": "An application may favor availability and serve potentially stale data while replicas are disconnected."
+      },
+      {
+        "id": "system-design-74",
+        "question": "A distributed inventory system must prevent selling the same last item to two customers. Which approach is generally safer during a network partition?",
+        "choices": [
+          "Accept all purchases in every region",
+          "Prefer consistency and reject or delay uncertain purchases",
+          "Ignore inventory state",
+          "Use random inventory numbers"
+        ],
+        "answer": 1,
+        "explanation": "Preventing overselling requires coordinated decisions. During a partition, some purchase requests may need to be rejected or delayed."
+      },
+      {
+        "id": "system-design-75",
+        "question": "A DNS-like service needs to remain available and can tolerate temporarily stale records. Which approach is more appropriate?",
+        "choices": [
+          "AP-oriented behavior",
+          "Strict CP behavior for every read",
+          "Disable replication",
+          "Stop answering all requests"
+        ],
+        "answer": 0,
+        "explanation": "DNS commonly favors availability and distributed caching. Clients may temporarily receive stale records due to propagation and caching delays."
+      },
+      {
+        "id": "system-design-76",
+        "question": "A distributed lock service is used to coordinate a critical financial operation. Which property should be prioritized?",
+        "choices": [
+          "Availability at any cost",
+          "Strong consistency of ownership decisions",
+          "Random ownership",
+          "Eventual consistency of lock acquisition"
+        ],
+        "answer": 1,
+        "explanation": "Incorrectly granting the same lock to multiple clients can cause serious financial errors. Consistent ownership decisions are essential."
+      },
+      {
+        "id": "system-design-77",
+        "question": "During a network partition, a shopping cart service accepts updates in both regions and reconciles them later. What is this an example of?",
+        "choices": [
+          "An AP-oriented design",
+          "A strictly CP design",
+          "A single-node architecture",
+          "A system without eventual convergence"
+        ],
+        "answer": 0,
+        "explanation": "The service prioritizes availability and uses reconciliation to merge concurrent updates after connectivity returns."
+      },
+      {
+        "id": "system-design-78",
+        "question": "A service rejects writes during a network partition but continues serving only requests that can be answered consistently. What is this behavior?",
+        "choices": [
+          "AP",
+          "CP",
+          "Neither",
+          "Stateless processing"
+        ],
+        "answer": 1,
+        "explanation": "The service sacrifices some availability to maintain consistency during the partition."
+      },
+      {
+        "id": "system-design-79",
+        "question": "A globally distributed product catalog allows users to see slightly stale product descriptions but must remain highly available. What is a reasonable design?",
+        "choices": [
+          "AP-oriented replication with eventual consistency",
+          "Strict global synchronization for every read",
+          "Disable caching",
+          "Stop serving requests during every replication delay"
+        ],
+        "answer": 0,
+        "explanation": "Product descriptions can often tolerate temporary staleness, making availability and eventual consistency reasonable choices."
+      },
+      {
+        "id": "system-design-80",
+        "question": "Which statement about CAP theorem is most accurate?",
+        "choices": [
+          "Every distributed system is permanently either CP or AP under all conditions",
+          "CAP trade-offs become relevant when a network partition occurs",
+          "CAP means a system cannot scale horizontally",
+          "A system can never be consistent and available when no partition exists"
+        ],
+        "answer": 1,
+        "explanation": "CAP is specifically about behavior during network partitions. Outside a partition, a system may provide both consistency and availability, depending on its architecture and operating conditions."
       }
     ]
   }

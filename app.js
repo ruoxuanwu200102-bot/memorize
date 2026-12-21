@@ -814,7 +814,17 @@ function includeBundledCollections(existingCollections) {
     let updated = false;
     const cards = collection.cards.map((card) => {
       const bundledCard = bundledCards.get(card.id);
-      if ((!card.explanation || !card.explanation.trim()) && bundledCard?.explanation) {
+      if (!bundledCard) return card;
+      const hasMalformedQuorumChoices =
+        (card.id === "distributed-7" && card.choices[0] === "N/2N/2") ||
+        (card.id === "distributed-26" && card.choices.some((choice) =>
+          choice.includes("&lt;") || choice.includes("&gt;")
+        ));
+      if (hasMalformedQuorumChoices) {
+        updated = true;
+        return { ...card, choices: bundledCard.choices };
+      }
+      if ((!card.explanation || !card.explanation.trim()) && bundledCard.explanation) {
         updated = true;
         return { ...card, explanation: bundledCard.explanation };
       }

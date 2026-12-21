@@ -1,4 +1,4 @@
-const CACHE_NAME = "pick-and-recall-v8";
+const CACHE_NAME = "pick-and-recall-v9";
 const APP_FILES = [
   "./",
   "./index.html",
