@@ -1,3 +1,69 @@
+const httpStatusEntries = [
+  ["100", "Continue", "Server received request headers; client can continue"],
+  ["101", "Switching Protocols", "Server agrees to switch protocols"],
+  ["102", "Processing", "Request is being processed (WebDAV)"],
+  ["103", "Early Hints", "Provides preliminary response headers"],
+  ["200", "OK", "Request succeeded"],
+  ["201", "Created", "Resource successfully created"],
+  ["202", "Accepted", "Request accepted but not yet processed"],
+  ["203", "Non-Authoritative Information", "Returned metadata differs from the origin server"],
+  ["204", "No Content", "Request succeeded; no response body"],
+  ["205", "Reset Content", "Client should reset the document view"],
+  ["206", "Partial Content", "Server returned part of the resource"],
+  ["207", "Multi-Status", "Multiple status results (WebDAV)"],
+  ["208", "Already Reported", "Resource already reported (WebDAV)"],
+  ["226", "IM Used", "Server fulfilled a GET request using instance manipulation"],
+  ["300", "Multiple Choices", "Multiple possible responses"],
+  ["301", "Moved Permanently", "Resource permanently moved"],
+  ["302", "Found", "Resource temporarily located elsewhere"],
+  ["303", "See Other", "Redirect to another resource using GET"],
+  ["304", "Not Modified", "Cached resource has not changed"],
+  ["305", "Use Proxy", "Resource must be accessed through a proxy (deprecated)"],
+  ["306", "Unused", "No longer used; reserved"],
+  ["307", "Temporary Redirect", "Temporary redirect; preserve HTTP method"],
+  ["308", "Permanent Redirect", "Permanent redirect; preserve HTTP method"],
+  ["400", "Bad Request", "Invalid or malformed request"],
+  ["401", "Unauthorized", "Authentication required or failed"],
+  ["402", "Payment Required", "Reserved for future use"],
+  ["403", "Forbidden", "Server refuses to authorize the request"],
+  ["404", "Not Found", "Requested resource doesn't exist"],
+  ["405", "Method Not Allowed", "HTTP method not supported for this resource"],
+  ["406", "Not Acceptable", "Cannot produce an acceptable response"],
+  ["407", "Proxy Authentication Required", "Authentication required by proxy"],
+  ["408", "Request Timeout", "Server timed out waiting for request"],
+  ["409", "Conflict", "Request conflicts with current resource state"],
+  ["410", "Gone", "Resource permanently removed"],
+  ["411", "Length Required", "Content-Length header required"],
+  ["412", "Precondition Failed", "Request preconditions were not met"],
+  ["413", "Content Too Large", "Request body is too large"],
+  ["414", "URI Too Long", "Request URI is too long"],
+  ["415", "Unsupported Media Type", "Request format is unsupported"],
+  ["416", "Range Not Satisfiable", "Requested range cannot be provided"],
+  ["417", "Expectation Failed", "Expectation header cannot be fulfilled"],
+  ["418", "I'm a Teapot", "April Fools' joke from RFC 2324"],
+  ["421", "Misdirected Request", "Request sent to an inappropriate server"],
+  ["422", "Unprocessable Content", "Request syntax is valid but instructions cannot be processed"],
+  ["423", "Locked", "Resource is locked (WebDAV)"],
+  ["424", "Failed Dependency", "Request failed due to another failed request (WebDAV)"],
+  ["425", "Too Early", "Server unwilling to process a potentially replayable request"],
+  ["426", "Upgrade Required", "Client must switch to another protocol"],
+  ["428", "Precondition Required", "Request must be conditional"],
+  ["429", "Too Many Requests", "Client has sent too many requests (rate limited)"],
+  ["431", "Request Header Fields Too Large", "Request headers are too large"],
+  ["451", "Unavailable For Legal Reasons", "Resource unavailable due to legal restrictions"],
+  ["500", "Internal Server Error", "Unexpected server-side error"],
+  ["501", "Not Implemented", "Server does not support the requested functionality"],
+  ["502", "Bad Gateway", "Invalid response received from an upstream server"],
+  ["503", "Service Unavailable", "Server temporarily unavailable"],
+  ["504", "Gateway Timeout", "Upstream server did not respond in time"],
+  ["505", "HTTP Version Not Supported", "HTTP version is unsupported"],
+  ["506", "Variant Also Negotiates", "Internal configuration error involving content negotiation"],
+  ["507", "Insufficient Storage", "Server cannot store the required representation (WebDAV)"],
+  ["508", "Loop Detected", "Infinite loop detected (WebDAV)"],
+  ["510", "Not Extended", "Further extensions required"],
+  ["511", "Network Authentication Required", "Network authentication is required"]
+];
+
 const bundledCollections = [
   {
     "id": "collection-chess-platform",
@@ -5081,5 +5147,38 @@ const bundledCollections = [
         "explanation": "CAP is specifically about behavior during network partitions. Outside a partition, a system may provide both consistency and availability, depending on its architecture and operating conditions."
       }
     ]
+  },
+  {
+    "id": "collection-http-status-codes",
+    "name": "HTTP Status Codes",
+    "cards": httpStatusEntries.map(([code, status, description], index) => {
+      const category = code.startsWith("1")
+        ? "Informational"
+        : code.startsWith("2")
+          ? "Success"
+          : code.startsWith("3")
+            ? "Redirection"
+            : code.startsWith("4")
+              ? "Client Error"
+              : "Server Error";
+      const others = httpStatusEntries.filter((_, candidateIndex) => candidateIndex !== index);
+      const distractors = [];
+      const offset = (index * 5) % others.length;
+      for (let position = 0; position < 3; position += 1) {
+        const [otherCode, otherStatus] = others[(offset + position * 17) % others.length];
+        distractors.push(`${otherCode} ${otherStatus}`);
+      }
+      const answer = index % 4;
+      const choices = [...distractors];
+      choices.splice(answer, 0, `${code} ${status}`);
+
+      return {
+        "id": `http-status-${code}`,
+        "question": `What is HTTP status ${code}?`,
+        "choices": choices,
+        "answer": answer,
+        "explanation": `${status}: ${description}. Category: ${category} (${code[0]}xx).`
+      };
+    })
   }
 ];
