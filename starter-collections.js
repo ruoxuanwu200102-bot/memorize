@@ -64,6 +64,44 @@ const httpStatusEntries = [
   ["511", "Network Authentication Required", "Network authentication is required"]
 ];
 
+const createHttpStatusCards = (entries, idPrefix) => entries.map(([code, status, description]) => {
+  const sourceIndex = httpStatusEntries.findIndex(([entryCode]) => entryCode === code);
+  const category = code.startsWith("1")
+    ? "Informational"
+    : code.startsWith("2")
+      ? "Success"
+      : code.startsWith("3")
+        ? "Redirection"
+        : code.startsWith("4")
+          ? "Client Error"
+          : "Server Error";
+  const others = httpStatusEntries.filter(([entryCode]) => entryCode !== code);
+  const distractors = [];
+  const offset = (sourceIndex * 5) % others.length;
+  for (let position = 0; position < 3; position += 1) {
+    const [otherCode, otherStatus] = others[(offset + position * 17) % others.length];
+    distractors.push(`${otherCode} ${otherStatus}`);
+  }
+  const answer = sourceIndex % 4;
+  const choices = [...distractors];
+  choices.splice(answer, 0, `${code} ${status}`);
+
+  return {
+    "id": `${idPrefix}${code}`,
+    "question": `Which HTTP status matches this meaning: ${description}?`,
+    "choices": choices,
+    "answer": answer,
+    "explanation": `${status}: ${description}. Category: ${category} (${code[0]}xx).`
+  };
+});
+
+const systemDesignHttpStatusCodes = new Set([
+  "200", "201", "202", "204", "206",
+  "301", "302", "304", "307", "308",
+  "400", "401", "403", "404", "405", "408", "409", "412", "413", "415", "422", "429",
+  "500", "501", "502", "503", "504"
+]);
+
 const bundledCollections = [
   {
     "id": "collection-chess-platform",
@@ -5151,34 +5189,14 @@ const bundledCollections = [
   {
     "id": "collection-http-status-codes",
     "name": "HTTP Status Codes",
-    "cards": httpStatusEntries.map(([code, status, description], index) => {
-      const category = code.startsWith("1")
-        ? "Informational"
-        : code.startsWith("2")
-          ? "Success"
-          : code.startsWith("3")
-            ? "Redirection"
-            : code.startsWith("4")
-              ? "Client Error"
-              : "Server Error";
-      const others = httpStatusEntries.filter((_, candidateIndex) => candidateIndex !== index);
-      const distractors = [];
-      const offset = (index * 5) % others.length;
-      for (let position = 0; position < 3; position += 1) {
-        const [otherCode, otherStatus] = others[(offset + position * 17) % others.length];
-        distractors.push(`${otherCode} ${otherStatus}`);
-      }
-      const answer = index % 4;
-      const choices = [...distractors];
-      choices.splice(answer, 0, `${code} ${status}`);
-
-      return {
-        "id": `http-status-${code}`,
-        "question": `Which HTTP status matches this meaning: ${description}?`,
-        "choices": choices,
-        "answer": answer,
-        "explanation": `${status}: ${description}. Category: ${category} (${code[0]}xx).`
-      };
-    })
+    "cards": createHttpStatusCards(httpStatusEntries, "http-status-")
+  },
+  {
+    "id": "collection-http-status-system-design",
+    "name": "HTTP Status Codes for System Design Interviews",
+    "cards": createHttpStatusCards(
+      httpStatusEntries.filter(([code]) => systemDesignHttpStatusCodes.has(code)),
+      "http-interview-"
+    )
   }
 ];
