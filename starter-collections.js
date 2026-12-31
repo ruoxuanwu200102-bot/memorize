@@ -5174,7 +5174,7 @@ const bundledCollections = [
 
       return {
         "id": `http-status-${code}`,
-        "question": `What is HTTP status ${code}?`,
+        "question": `Which HTTP status matches this meaning: ${description}?`,
         "choices": choices,
         "answer": answer,
         "explanation": `${status}: ${description}. Category: ${category} (${code[0]}xx).`

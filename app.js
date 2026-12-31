@@ -815,6 +815,13 @@ function includeBundledCollections(existingCollections) {
     const cards = collection.cards.map((card) => {
       const bundledCard = bundledCards.get(card.id);
       if (!bundledCard) return card;
+      const isOutdatedHttpStatusQuestion =
+        card.id.startsWith("http-status-") &&
+        card.question === `What is HTTP status ${card.id.slice("http-status-".length)}?`;
+      if (isOutdatedHttpStatusQuestion) {
+        updated = true;
+        return { ...card, question: bundledCard.question };
+      }
       const hasMalformedQuorumChoices =
         (card.id === "distributed-7" && card.choices[0] === "N/2N/2") ||
         (card.id === "distributed-26" && card.choices.some((choice) =>
